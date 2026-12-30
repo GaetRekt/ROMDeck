@@ -1,0 +1,14 @@
+node_modules/
+input_gamepad-*.jpg
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.db
+*.sqlite*
+*.zip
+*.part
+*.part.json
+.env

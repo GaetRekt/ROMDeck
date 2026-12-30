@@ -1,0 +1,11 @@
+{
+  "name": "ROMDeck",
+  "author": "ROMDeck Contributors",
+  "version": "0.10.0-alpha.488",
+  "api_version": 2,
+  "flags": [],
+  "publish": {
+    "tags": ["decky-plugin", "steam-deck", "emulation", "roms", "game-mode", "controller", "library"],
+    "description": "Controller-first ROM store and library for Steam Game Mode: catalogue, emulators, BIOS checks and Steam shortcuts."
+  }
+}

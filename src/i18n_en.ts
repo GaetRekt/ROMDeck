@@ -1,0 +1,85 @@
+import { EN_BACKEND, EN_BACKEND_PATTERNS } from './i18n_en_backend';
+import { EN_UI } from './i18n_en_ui';
+
+// English labels. Keys are the French source text (see src/i18n.ts).
+// Coverage: tests/test_i18n.py. Screens are translated progressively; an
+// untranslated label stays in French until its screen is covered.
+export const EN: Record<string, string> = {
+  ...EN_BACKEND,
+  ...EN_UI,
+  // Navigation
+  'Accueil': 'Home', 'Bibliothèque': 'Library', 'Découvrir': 'Discover', 'Téléchargements': 'Downloads',
+  'Systèmes': 'Systems', 'Paramètres': 'Settings', 'Retour': 'Back', 'Retour à l’écran précédent': 'Back to the previous screen',
+  'Navigation ROMDeck': 'ROMDeck navigation', 'Fermer': 'Close', 'Détail technique': 'Technical detail',
+  // Home
+  'Votre espace d’émulation': 'Your emulation space', 'ROMs locales': 'Local ROMs', 'Au catalogue': 'In the catalogue',
+  'Voir les {n} jeux dont le fichier est absent': 'Show the {n} games whose file is missing', 'Fichiers absents · voir': 'Missing files · show',
+  'Fichiers absents': 'Missing files', 'Espace disponible': 'Free space', 'Reprendre': 'Resume', 'Jaquette de {title}': 'Cover of {title}',
+  'À identifier': 'Unidentified', 'lancé {n} fois': 'launched {n} times', 'lancé une fois': 'launched once', 'Jaquette indisponible': 'Cover unavailable',
+  'Votre dernier jeu apparaîtra ici après son premier lancement confirmé par Steam.': 'Your last game will appear here after its first launch confirmed by Steam.',
+  'Parcourir ma bibliothèque': 'Browse my library', 'Voir les tâches': 'Show tasks',
+  'EmuDeck détecté : configuration rapide disponible dans Paramètres.': 'EmuDeck detected: quick setup available in Settings.',
+  'La bibliothèque ROMDeck est vide, mais une ancienne bibliothèque mise de côté existe encore sous « {file} ». Elle n’a pas été effacée : elle peut contenir vos jeux, raccourcis et réglages.': 'The ROMDeck library is empty, but an older library set aside earlier is still there as “{file}”. It was not erased: it may hold your games, shortcuts and settings.',
+  'La bibliothèque ROMDeck était abîmée ({reason}). Elle a été mise de côté sous « {file} » et reprise depuis la sauvegarde « {backup} » ; les jeux ajoutés depuis réapparaissent au prochain balayage des dossiers.': 'The ROMDeck library was damaged ({reason}). It was set aside as “{file}” and restored from the backup “{backup}”; games added since then come back at the next folder scan.',
+  'La bibliothèque ROMDeck était abîmée ({reason}). Elle a été mise de côté sous « {file} » et reconstruite par le balayage des dossiers ; jeux, sauvegardes et émulateurs ne sont pas touchés.': 'The ROMDeck library was damaged ({reason}). It was set aside as “{file}” and rebuilt by the folder scan; games, saves and emulators are untouched.',
+  'ROMDeck a restauré {n} jeu(x) interrompu(s) avant leur remplacement. Les sauvegardes ont été conservées.': 'ROMDeck restored {n} game(s) interrupted before their replacement. Backups were kept.',
+  'ROMDeck a confirmé {n} remplacement(s) terminé(s) après redémarrage. Les anciennes versions restent sauvegardées.': 'ROMDeck confirmed {n} replacement(s) completed after restart. Previous versions remain backed up.',
+  '{n} remplacement(s) exigent une récupération manuelle. Aucun fichier n’a été supprimé.': '{n} replacement(s) need manual recovery. No file was deleted.',
+  'Les ROMs et BIOS existants ne sont jamais supprimés par les scans.': 'Existing ROMs and BIOS are never deleted by scans.',
+  // Quick access panel
+  'jeu en cours': 'game running', 'Appuyez sur les boutons et bougez les sticks': 'Press the buttons and move the sticks',
+  'Axes :': 'Axes:', 'en attente': 'waiting', 'Test passif · aucune configuration modifiée · fin automatique dans {n} s': 'Passive test · no setting changed · ends automatically in {n} s',
+  'Joueur {n}/{total}': 'Player {n}/{total}', 'Changer de joueur': 'Switch player', 'Tester cette manette pendant 8 secondes': 'Test this controller for 8 seconds',
+  'Lecture seule des boutons et axes': 'Read-only buttons and axes', '{face} émulé → {physical} physique': 'emulated {face} → physical {physical}',
+  'Remapping enregistré : application automatique après fermeture du jeu.': 'Remapping saved: applied automatically after the game closes.',
+  'Enregistrer le remapping': 'Save remapping', 'Application sûre après fermeture, avant la prochaine partie': 'Applied safely after closing, before the next session',
+  'Modification annulée.': 'Change cancelled.', 'Annuler la modification en attente': 'Cancel the pending change',
+  'Préparez le profil manettes ROMDeck avant le lancement pour modifier ses boutons depuis le jeu.': 'Prepare the ROMDeck controller profile before launch to change its buttons from the game.',
+  'Application du remapping de {title} dès que l’émulateur est complètement arrêté…': 'Applying the {title} remapping as soon as the emulator has fully stopped…',
+  'Ouvrir ROMDeck': 'Open ROMDeck', 'Ouvre la fiche, prête à jouer ; rien n’est lancé sans confirmation': 'Opens the game page, ready to play; nothing starts without confirmation',
+  'Reprendre : {title}': 'Resume: {title}', '{n} jeux dans la bibliothèque': '{n} games in the library', '{n} jeu dans la bibliothèque': '{n} game in the library',
+  '{n} fichiers absents': '{n} missing files', '{n} fichier absent': '{n} missing file', 'Chargement…': 'Loading…',
+  // Downloads (job labels)
+  'Opération': 'Operation', 'Inconnu': 'Unknown',
+  'Actualisation du catalogue': 'Catalogue refresh', 'Analyse de la bibliothèque': 'Library scan', 'Import d’un jeu local': 'Local game import',
+  'Téléchargement et installation': 'Download and install', 'Installation depuis le Store': 'Store install', 'Mise à jour depuis le Store': 'Store update',
+  'Acquisition et import': 'Acquisition and import', 'Installation d’émulateur': 'Emulator install', 'Mise à jour d’émulateur': 'Emulator update',
+  'Installation d’un core RetroArch': 'RetroArch core install', 'Installation de BIOS/firmware': 'BIOS/firmware install', 'Import de BIOS/firmware': 'BIOS/firmware import',
+  'En attente': 'Queued', 'En cours': 'Running', 'Terminée': 'Completed', 'Échec': 'Failed', 'Annulée': 'Cancelled', 'Interrompue': 'Interrupted', 'Relancée': 'Retried',
+  'attente': 'waiting', 'requête': 'request', 'téléchargement': 'download', 'vérification': 'verification', 'extraction': 'extraction', 'analyse': 'scanning', 'phase {n} %': 'stage {n} %',
+  'import': 'import', 'installation': 'installation', 'fin': 'end', 'configuration': 'configuration',
+  'à l’instant': 'just now', 'il y a {n} min': '{n} min ago', 'il y a {n} h': '{n} h ago', 'il y a {n} j': '{n} d ago',
+  'Import vérifié': 'Import verified', 'Téléchargement vérifié': 'Download verified', 'Vérification du fichier téléchargé': 'Verifying the downloaded file',
+  'Vérification SHA-256': 'SHA-256 verification', 'Catalogue GameSourceHub actualisé': 'GameSourceHub catalogue refreshed',
+  'Récupération du catalogue': 'Retrieving the catalogue', 'Interrompue par un redémarrage': 'Interrupted by a restart',
+  'Annulée ; les fichiers temporaires conservés seront revérifiés à la reprise': 'Cancelled; kept temporary files will be checked again on resume',
+  'Erreur technique': 'Technical error',
+  'Console inconnue de ROMDeck': 'Console unknown to ROMDeck', 'Jeu introuvable dans la bibliothèque': 'Game not found in the library',
+  'Emplacement refusé : hors des dossiers autorisés ; rien n’a été écrit': 'Location refused: outside the allowed folders; nothing was written',
+  'Dossier non configuré dans les Paramètres': 'Folder not configured in Settings', 'Version introuvable dans le catalogue': 'Version not found in the catalogue',
+  'Le fichier source a changé pendant la copie ; relancer l’import': 'The source file changed during the copy; run the import again',
+  'Archive multi-fichier non prise en charge': 'Multi-file archive not supported', 'Empreinte SHA-256 attendue invalide': 'Invalid expected SHA-256 hash',
+  'Redirection non sécurisée refusée': 'Insecure redirect refused',
+  'Dossier d’installation non configuré (Paramètres › Stockages)': 'Install folder not configured (Settings › Storage)',
+  'Réglage invalide': 'Invalid setting', 'Aucune adresse GameSourceHub configurée (Paramètres › Store)': 'No GameSourceHub address configured (Settings › Store)',
+  'Réponse illisible du fournisseur': 'Unreadable provider response', 'Délai réseau dépassé': 'Network timeout',
+  'Connexion au fournisseur impossible': 'Cannot connect to the provider', 'Le fournisseur a refusé la requête': 'The provider refused the request',
+  'Accès refusé': 'Access denied', 'Un fichier existe déjà à cette place ; rien n’a été écrasé': 'A file already exists there; nothing was overwritten',
+  'Fichier introuvable': 'File not found', 'Espace disque insuffisant': 'Not enough disk space',
+  'Le fichier source a été retiré pendant la copie ; rien n’a été installé': 'The source file was removed during the copy; nothing was installed',
+  'Fichier hors des dossiers autorisés (Paramètres › Dossiers)': 'File outside the allowed folders (Settings › Folders)',
+  'Format de fichier non pris en charge pour cette console': 'File format not supported for this console',
+  'Remplacement interrompu : l’ancienne version est gardée à côté du jeu ; vérification manuelle nécessaire': 'Replacement interrupted: the previous version is kept beside the game; manual check needed',
+  'Dossier de téléchargement introuvable ; rien n’a été écrit ailleurs': 'Download folder not found; nothing was written elsewhere',
+  'Fichier reçu différent de celui attendu (empreinte SHA-256) ; il a été écarté': 'The file received differs from the expected one (SHA-256); it was discarded',
+  'Fichier plus gros que la limite autorisée': 'File larger than the allowed limit',
+  'Transfert interrompu par le serveur ; relancer reprendra où il s’est arrêté': 'Transfer cut by the server; retrying resumes where it stopped',
+  'Adresse du fournisseur introuvable (DNS) ; vérifier la connexion': 'Provider address not found (DNS); check the connection', 'Opération annulée': 'Operation cancelled',
+  // Regions (Store cards)
+  'Europe': 'Europe', 'USA': 'USA', 'Japon': 'Japan', 'Monde': 'World', 'Asie': 'Asia', 'Corée': 'Korea', 'Chine': 'China',
+  'France': 'France', 'Allemagne': 'Germany', 'Espagne': 'Spain', 'Italie': 'Italy', 'Brésil': 'Brazil', 'Australie': 'Australia',
+  'Canada': 'Canada', 'Pays-Bas': 'Netherlands', 'Suède': 'Sweden', 'Taïwan': 'Taiwan', 'Hong Kong': 'Hong Kong', 'Royaume-Uni': 'United Kingdom',
+};
+
+/** Dynamic French messages produced by the backend: [pattern, English with $1…]. */
+export const EN_PATTERNS: [RegExp, string][] = [...EN_BACKEND_PATTERNS];

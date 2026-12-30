@@ -1,0 +1,392 @@
+.romdeck-root { --rd-bg:var(--cx-ink,#0d0c0a); --rd-panel:var(--cx-raised,#1b1917); --rd-border:var(--cx-line,rgba(238,235,228,.1)); --rd-accent:var(--cx-accent,var(--gamedeck-accent,#74efd1)); --rd-steam-header-height:40px; --rd-focus:var(--rd-accent); --rd-text:var(--cx-text,#f1f6fc); --rd-text-muted:color-mix(in srgb,var(--cx-text,#f1f6fc) 76%,var(--cx-ink,#0c1523)); --rd-text-soft:color-mix(in srgb,var(--cx-text,#f1f6fc) 64%,var(--cx-ink,#0c1523)); --rd-surface-deep:var(--cx-ink,#0d0c0a); --rd-surface:var(--cx-surface,rgba(238,235,228,.06)); --rd-surface-raised:var(--cx-raised,#1b1917); --rd-border-strong:color-mix(in srgb,var(--cx-text,#f1f6fc) 26%,var(--cx-surface,#101f30)); --rd-border-soft:color-mix(in srgb,var(--cx-text,#f1f6fc) 16%,var(--cx-surface,#101f30)); --rd-border-info:#4c6f91; --rd-active:color-mix(in srgb,var(--rd-accent) 22%,var(--cx-surface,#101f30)); --rd-sticky:color-mix(in srgb,var(--cx-ink,#0d0c0a) 96%,transparent); --rd-live:#7dffce; --rd-ready-border:#397b68; --rd-warning-border:#a27a34; --rd-warning-bg:#3a2d18; --rd-warning-text:#ffe0a3; --rd-danger-bg:#482634; --rd-danger-text:#ffdce4; --rd-danger-border:#8d4459; --rd-primary-end:var(--rd-accent); --rd-on-primary:var(--cx-on-accent,var(--gamedeck-on-accent,#082019)); --rd-disabled-bg:#263548; --rd-disabled-text:#8291a2; color:var(--rd-text); background:var(--rd-bg); min-height:100vh; box-sizing:border-box; padding:calc(var(--rd-steam-header-height) + 16px) 32px 64px; font-family:inherit; }
+.romdeck-top { display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:52px; margin-bottom:14px }
+.romdeck-top h1 { font-size:28px; letter-spacing:0; margin:0; font-weight:820; }
+.romdeck-top h1 span { color:var(--rd-accent) }
+.romdeck-place { display:flex; flex-direction:column; gap:7px; min-width:0 }
+.romdeck-top h1.romdeck-place-title { font-size:26px; letter-spacing:0; font-weight:800; line-height:1.15; white-space:nowrap }
+.romdeck-top h1 .romdeck-place-product { color:var(--rd-text-muted); font-size:17px; font-weight:600 }
+.romdeck-motif { width:26px; height:3px; border-radius:2px; background:var(--cx-accent, var(--rd-accent)) }
+.romdeck-eyebrow { letter-spacing:0; color:#9bb1c8; font-size:16px; margin-bottom:5px }
+.romdeck-top-actions { flex:0 0 auto; display:flex; align-items:center; }
+.romdeck-top-actions>.Panel { box-sizing:border-box!important; margin:0!important; }
+/* Ergonomics B12 (24/11/2026): the key hints were tiny next to a big « ← Retour » that only repeats B. */
+.romdeck-top-actions .romdeck-back-action { min-width:104px!important; min-height:40px; font-size:16px; white-space:nowrap; }
+.romdeck-layout { display:grid; grid-template-columns:225px minmax(0,1fr); gap:24px; align-items:start; }
+.romdeck-nav { background:var(--rd-surface); padding:15px; border-radius:18px; border:1px solid var(--rd-border-soft); display:flex; flex-direction:column; gap:5px; position:sticky; top:18px; }
+.romdeck-nav .romdeck-active { background:transparent; box-shadow:inset 4px 0 0 var(--cx-place,var(--rd-accent)); color:var(--cx-place,var(--rd-accent)) }
+.romdeck-nav button { width:100% }
+.romdeck-nav .romdeck-action { font-size:16px; white-space:nowrap; overflow-wrap:normal; padding-left:8px!important; padding-right:8px!important; }
+.romdeck-main { border-radius:21px; border:1px solid var(--rd-border); background:var(--rd-surface); padding:22px 26px; min-width:0; }
+.romdeck-main h2 { margin:0 0 18px; font-size:26px }
+.romdeck-main h3 { color:#d8ebee; margin:22px 0 10px }
+.romdeck-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.romdeck-stats>div,.romdeck-system,.romdeck-game { border:1px solid var(--rd-border); border-radius:14px; background:var(--rd-panel); padding:18px; min-width:0; }
+.romdeck-stats strong { font-size:30px; display:block; font-variant-numeric:tabular-nums; }
+.romdeck-stats span { font-size:16px; color:var(--rd-text-muted) }
+.romdeck-featured { position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; min-height:150px; padding:18px; margin-bottom:12px; border:1px solid var(--rd-border); border-radius:16px; background:var(--rd-panel); color:#fff; }
+/* test console, 26/11/2026: two <small> lines of the game page ran together (« …par SteamRetroAchievements »). */
+.romdeck-achievements { display:block; margin-top:4px; }
+.romdeck-featured-picture { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+.romdeck-featured-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,rgba(8,14,22,.92),rgba(8,14,22,.35)); }
+.romdeck-featured>:not(.romdeck-featured-picture):not(.romdeck-featured-shade) { position:relative; z-index:2; }
+.romdeck-featured-text { display:flex; flex-direction:column; gap:4px; min-width:0; max-width:70%; }
+.romdeck-featured strong { font-size:22px; line-height:1.2; overflow-wrap:anywhere; }
+.romdeck-featured span, .romdeck-featured small { font-size:16px; opacity:.9; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.romdeck-resume-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+.romdeck-resume-card { box-sizing:border-box; display:grid; grid-template-columns:64px minmax(0,1fr); gap:12px; align-items:center; min-width:0; padding:12px; border:1px solid var(--rd-border); border-radius:14px; background:var(--rd-panel); }
+.romdeck-resume-cover { position:relative; width:64px; aspect-ratio:3/4; overflow:hidden; border-radius:8px; background:var(--rd-surface-deep); }
+.romdeck-resume-cover .romdeck-card-placeholder { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:5px; }
+/* A 64 px cover: its title is written right beside it, the console name alone stays on the card. */
+.romdeck-resume-cover .romdeck-card-placeholder strong { display:none; }
+.romdeck-resume-card>div:nth-child(2) { min-width:0; }
+.romdeck-resume-card>div:nth-child(2)>small { display:block; color:var(--rd-text-soft); margin-bottom:5px; }
+/* Ergonomics B7: console and launch count each on their own line; the title wraps on two lines instead of being cut. */
+.romdeck-resume-card>div:nth-child(2)>small>span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.romdeck-resume-card>div:nth-child(2)>strong { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; }
+.romdeck-resume-card>.Panel,.romdeck-resume-card>.romdeck-action { grid-column:1/-1; width:100%; box-sizing:border-box!important; }
+.romdeck-actions,.romdeck-search,.romdeck-system-filter { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:14px 0 }
+.romdeck-action { box-sizing:border-box; max-width:100%; min-width:0; min-height:52px; white-space:normal; overflow-wrap:anywhere; line-height:1.2; }
+.romdeck-actions>*,.romdeck-top-actions>* { min-width:0; max-width:100%; box-sizing:border-box!important; }
+/* Visual check 25/12/2026: Steam's DialogButton kept its 160 px minimum over `min-width:0`, and « Modifier le profil » or
+   « Store » spilled out of their box. The zero wins now (no specificity of its own: a rule that sets a width wins). */
+.romdeck-root :where(.romdeck-action) { min-width:0!important; }
+.romdeck-actions>.Panel { margin:0!important; }
+.romdeck-actions .romdeck-action { min-height:52px; }
+.romdeck-action-disabled { background:var(--rd-disabled-bg)!important; color:var(--rd-disabled-text)!important; opacity:.6; box-shadow:none!important; cursor:default; }
+.romdeck-root .gpfocus { outline:3px solid var(--rd-focus)!important; outline-offset:-3px; }
+.romdeck-root .romdeck-action:focus { outline:3px solid var(--rd-focus)!important; outline-offset:-3px; }
+.romdeck-results-hidden,.romdeck-grid.romdeck-results-hidden { display:none; }
+.romdeck-search { flex-direction:column; align-items:stretch }
+.romdeck-filter-panel{gap:0;padding:16px;border:1px solid var(--rd-border-soft);border-radius:16px;background:linear-gradient(145deg,rgba(24,42,62,.92),rgba(12,25,41,.92));box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.romdeck-filter-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 8px}.romdeck-filter-toolbar>div{display:grid;gap:3px}.romdeck-filter-toolbar strong{font-size:17px}.romdeck-filter-toolbar span{font-size:16px;color:var(--rd-text-soft)}.romdeck-filter-reset{min-height:48px!important}
+.romdeck-filter-section{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.07);padding:7px 0}.romdeck-filter-label{color:var(--rd-text-soft);font-size:16px;font-weight:800;letter-spacing:0}
+.romdeck-advanced-filter-toggle{display:flex;justify-content:flex-end;padding:8px 0 2px}.romdeck-advanced-filter-toggle>.Panel{box-sizing:border-box!important;margin:0!important}.romdeck-advanced-filters{display:contents}
+.romdeck-system-filter { box-sizing:border-box; width:100%; min-width:0; max-width:100%; max-height:54px; overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap; padding-bottom:4px; }
+.romdeck-system-filter .romdeck-action { flex:0 0 auto; align-self:center; height:52px; min-height:52px; max-height:52px; white-space:nowrap; }
+/* test console 1920x1080, 18/11/2026: the Field that Steam wraps around each button shrank to two letters ("3D", "N"…). Neither the wrapper nor the button may shrink: the row scrolls instead. */
+.romdeck-system-filter>* { flex:0 0 auto!important; min-width:max-content!important; max-width:none!important; }
+.romdeck-system-filter .romdeck-action { min-width:max-content!important; overflow:visible; text-overflow:clip; }
+.romdeck-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; margin-top:12px; align-items:stretch; }
+.romdeck-game { min-height:136px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:flex-start; overflow:hidden; background:var(--rd-panel); box-shadow:none; }
+.romdeck-cover-frame,.romdeck-card-placeholder { width:100%; aspect-ratio:3/4; border-radius:9px; margin-bottom:10px; background:var(--rd-surface-deep); }
+.romdeck-cover-frame { position:relative; overflow:hidden; }
+.romdeck-game { position:relative; }
+.romdeck-focus-title { display:none; position:absolute; left:0; right:0; top:0; z-index:2; padding:8px 10px; background:rgba(8,14,22,.9); color:#fff; font-size:16px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; pointer-events:none; }
+.romdeck-game:focus-within .romdeck-focus-title, .romdeck-game.gpfocuswithin .romdeck-focus-title { display:block; }
+.romdeck-cover-frame .romdeck-card-placeholder { position:absolute; inset:0; margin:0; }
+.romdeck-card-cover { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--rd-surface-deep); }
+/* Visual pass 25/11/2026: a square or wide cover gets the same picture blurred behind it instead of dark bands;
+   the cover is never cropped. Only frames given an address (inline --romdeck-cover) get the backdrop. */
+.romdeck-cover-frame[style*="--romdeck-cover"]::before,.romdeck-detail-cover-frame[style*="--romdeck-cover"]::before { content:''; position:absolute; inset:-16px; z-index:1; background:var(--romdeck-cover) center/cover no-repeat; filter:blur(16px) brightness(.45) saturate(1.15); }
+.romdeck-cover-frame[style*="--romdeck-cover"] .romdeck-card-cover,.romdeck-detail-cover-frame[style*="--romdeck-cover"] .romdeck-cover { position:relative; z-index:2; background:transparent; }
+.romdeck-cover-frame[style*="--romdeck-cover"] .romdeck-card-cover { position:absolute; }
+/* a libretro box of a console with one box format is cropped to that console's median format, centred in the frame. */
+.romdeck-cover-frame[style*="--romdeck-cover-ratio"] .romdeck-card-cover { inset:auto; top:50%; left:50%; transform:translate(-50%,-50%); width:min(100%,calc(var(--romdeck-cover-ratio) / 0.75 * 100%)); height:auto; max-height:100%; aspect-ratio:var(--romdeck-cover-ratio); object-fit:cover; }
+.romdeck-detail-cover-frame { position:relative; }
+/* The card button stays readable on one line and quiet until focused: the cover and the title lead the card. */
+.romdeck-game .romdeck-card-action,.romdeck-resume-card .romdeck-card-action { min-height:0!important; padding:8px 10px!important; font-size:16px!important; font-weight:700; line-height:1.2; white-space:normal; }
+/* Design review (20/12/2026): the console's common fallback card (GameDeck, NovaHome, « carte-repli.md »): ink and
+   mint, the same for every console (no hue drawn from the name or the system), the console's short name top left in mint,
+   the player's title bottom left in light text, both bold 700 at 16 px. */
+.romdeck-card-placeholder { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; gap:6px; padding:10px; box-sizing:border-box; text-align:left; overflow:hidden; background:linear-gradient(165deg,color-mix(in srgb,var(--cx-accent,#74efd1) 16%,var(--cx-ink,#070c11)) 0%,color-mix(in srgb,var(--cx-accent,#74efd1) 6%,var(--cx-ink,#070c11)) 55%,var(--cx-ink,#070c11) 100%); }
+.romdeck-card-placeholder span { color:var(--cx-accent,#74efd1); font-size:16px; font-weight:700; letter-spacing:0; line-height:1.15; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.romdeck-card-placeholder strong { color:var(--cx-text,#eaf2f5); font-size:16px; font-weight:700; line-height:1.2; letter-spacing:0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.romdeck-local-placeholder { aspect-ratio:16/7; }
+.romdeck-game small { color:var(--rd-text-soft); margin:4px 0 10px; }
+.romdeck-game .romdeck-card-placeholder small { margin:0; }
+.romdeck-platform { font-size:16px; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--rd-accent); }
+.romdeck-game-title { font-size:18px; font-weight:700; line-height:1.25; margin:7px 0; min-height:45px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; overflow-wrap:break-word; }
+.romdeck-card-variant { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; color:var(--rd-text-soft); font-size:16px; line-height:1.3; margin:-3px 0 4px; }
+.romdeck-game>.Panel { margin-top:auto; width:100%; box-sizing:border-box; }
+.romdeck-game .romdeck-action { width:100%; }
+.romdeck-controls-note { display:flex; flex-direction:column; gap:3px; margin-top:10px; padding:10px 12px; border:1px solid var(--rd-border); border-radius:10px; background:rgba(255,255,255,.03); }
+.romdeck-local-metadata { margin:8px 0; }
+/* Four choices on one row, as the controller moves through them (flow-children="row"). */
+.romdeck-root .romdeck-render-choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:6px 0; }
+.romdeck-root .romdeck-render-choices .romdeck-action { grid-column:auto; min-width:0!important; }
+.romdeck-gamelist-panel { display:flex; flex-direction:column; gap:4px; margin:10px 0; }
+.romdeck-local-description { margin:6px 0; font-size:16px; line-height:1.4; color:var(--rd-text-muted); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.romdeck-controls-note small { font-size:16px; color:var(--rd-text-soft); }
+/* Steam's DialogButton keeps a 160 px minimum: in a narrow card (125 px at 1920×1080) the button
+   overflowed and the card cut its right edge. */
+.romdeck-root .romdeck-game .romdeck-action { min-width:0!important; padding-left:12px!important; padding-right:12px!important; }
+.romdeck-root .romdeck-game>:last-child { margin-top:auto!important; }
+.romdeck-card-action{font-weight:800}.romdeck-primary-action{background:var(--rd-accent)!important;color:var(--rd-on-primary)!important;font-weight:850!important;box-shadow:none!important}.romdeck-primary-action:focus,.romdeck-primary-action.gpfocus{box-shadow:inset 0 0 0 3px var(--cx-on-accent,#032019),inset 0 0 0 5px var(--cx-accent,#74efd1)!important}.romdeck-danger-action{background:var(--rd-danger-bg)!important;color:var(--rd-danger-text)!important;border-color:var(--rd-danger-border)!important}
+.romdeck-primary-action.romdeck-action-disabled,.romdeck-danger-action.romdeck-action-disabled{background:var(--rd-disabled-bg)!important;color:var(--rd-disabled-text)!important;border-color:transparent!important;box-shadow:none!important}
+.romdeck-primary-actions{padding:12px;border:1px solid rgba(140,226,192,.24);border-radius:13px;background:rgba(20,61,54,.26)}
+.romdeck-system { display:flex; flex-direction:column; justify-content:space-between; min-height:120px; }
+.romdeck-system small,.romdeck-job small { display:block; color:var(--rd-text-muted); margin:8px 0; }
+.romdeck-detail { border-top:1px solid var(--rd-border); margin-top:25px; padding:20px 8px; overflow-wrap:anywhere; }
+.romdeck-muted,.romdeck-notice { color:#b6cbd4; font-size:16px }
+.romdeck-notice { padding:14px; margin:12px 0; border:1px solid var(--rd-border); border-radius:10px; }
+.romdeck-error,.romdeck-msg { padding:13px; border-radius:9px; margin-bottom:22px; }
+.romdeck-error { background:#512935; color:#ffe1e7 }.romdeck-msg{background:#204237;color:#dbfff1}
+.romdeck-store-warning { padding:12px 14px; margin:10px 0 14px; border:1px solid var(--rd-warning-border); border-radius:10px; background:var(--rd-warning-bg); color:var(--rd-warning-text); }
+.romdeck-empty { border:1px dashed var(--rd-border); padding:25px; border-radius:12px; color:#b6cbd4 }
+.romdeck-job { border:1px solid var(--rd-border); background:var(--rd-panel); border-radius:12px; padding:14px; margin:9px 0; }
+.romdeck-job-top { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+.romdeck-job-state { color:var(--rd-text-muted); font-size:16px; white-space:nowrap; }
+.romdeck-job-failed .romdeck-job-state, .romdeck-job-interrupted .romdeck-job-state { color:var(--rd-danger-text); }
+.romdeck-job-complete .romdeck-job-state { color:var(--rd-accent); }
+.romdeck-job .romdeck-job-tech { font-size:16px; opacity:.75; overflow-wrap:anywhere; margin-top:0; }
+.romdeck-system-state { display:block; margin-top:4px; font-size:16px; font-weight:700; color:var(--rd-warning-text); }
+.romdeck-system-ready .romdeck-system-state { color:var(--rd-accent); }
+.romdeck-system-detection { display:block; margin-top:4px; font-size:16px; opacity:.9; }
+.romdeck-detection-ready, .romdeck-detection-emulator_only { color:var(--rd-accent); }
+.romdeck-detection-needs_emulator, .romdeck-detection-unsupported { color:var(--rd-warning-text); }
+/* Steam's route panel is a fixed-height flex column. ROMDeck scrolls inside its own root:
+   otherwise focus scrolling moved Steam's whole BasicUI (header off screen, footer mid-screen)
+   and long pages showed Steam's grey below the first screen. */
+.romdeck-root{height:100%!important;max-height:100vh;flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain}
+.romdeck-root{scroll-padding:calc(var(--rd-steam-header-height) + 16px) 0 84px}
+.romdeck-root .romdeck-settings-jumps { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; overflow:visible; max-height:none; align-items:center; }
+.romdeck-root .romdeck-settings-jumps .romdeck-action { min-height:48px; padding:0 8px!important; white-space:nowrap; }
+@media (max-width:900px){ .romdeck-root .romdeck-settings-jumps { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.romdeck-root :is(.romdeck-settings-jumps,.romdeck-job-filters,.romdeck-system-views)>* { min-width:0!important; padding:0!important; margin:0!important; }
+/* Visual check 25/12/2026: the first button of a filter row or of the section jumps sat 3 px higher than its neighbours. */
+.romdeck-root :is(.romdeck-system-filter,.romdeck-settings-jumps)>*,.romdeck-root :is(.romdeck-system-filter,.romdeck-settings-jumps)>*>*,.romdeck-root :is(.romdeck-system-filter,.romdeck-settings-jumps) .romdeck-action { margin-top:0!important; }
+.romdeck-root :is(.romdeck-settings-jumps,.romdeck-job-filters,.romdeck-system-views) .romdeck-action { min-width:0!important; width:100%!important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.romdeck-root .romdeck-stats .romdeck-stat-action { display:grid!important; gap:3px; text-align:left; height:100%; min-height:0; padding:18px!important; border:1px solid var(--rd-warning-border)!important; border-radius:14px; background:var(--rd-warning-bg)!important; color:var(--rd-warning-text)!important; }
+.romdeck-root .romdeck-stats .romdeck-stat-action strong { font-size:30px; }
+.romdeck-missing-panel { margin:12px 0; padding:14px; border:1px solid var(--rd-warning-border); border-radius:12px; background:var(--rd-warning-bg); color:var(--rd-warning-text); }
+.romdeck-missing-panel small { display:block; margin:6px 0 10px; color:var(--rd-text-muted); }
+.romdeck-card-missing { display:block; color:var(--rd-danger-text); font-weight:700; }
+/* Results and errors stay visible while the page is scrolled: actions low on a page
+   (Paramètres → Tester la connexion) used to report above the screen. */
+.romdeck-root :is(.romdeck-msg,.romdeck-error){position:sticky;top:calc(var(--rd-steam-header-height) + 8px);z-index:6;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.romdeck-main:has(:is(.romdeck-settings-jumps,.romdeck-job-filters)) :is(.romdeck-msg,.romdeck-error){top:calc(var(--rd-steam-header-height) + 104px)}
+.romdeck-root .romdeck-system-views { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.romdeck-root .romdeck-job-filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+@media (max-width:760px){ .romdeck-root .romdeck-job-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.romdeck-job-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.romdeck-job-summary>div{display:grid;gap:3px;padding:14px;border:1px solid var(--rd-border);border-radius:12px;background:var(--rd-surface-raised)}.romdeck-job-summary strong{font-size:26px}.romdeck-job-summary span{color:#a9becb;font-size:16px}.romdeck-job-filters{position:sticky;top:8px;z-index:2;padding:8px;border:1px solid var(--rd-border-strong);border-radius:13px;background:var(--rd-sticky)}.romdeck-job-filters .romdeck-active{background:var(--rd-active)!important;box-shadow:inset 3px 0 0 var(--rd-accent)}
+.romdeck-pagination{justify-content:center;padding:10px 0}.romdeck-pagination>span{min-width:150px;text-align:center;color:#c5d7e2;font-variant-numeric:tabular-nums}
+.romdeck-store-preflight { display:grid; gap:6px; margin-top:10px; padding:10px; border:1px solid rgba(255,255,255,.16); border-radius:9px; background:rgba(0,0,0,.18); overflow-wrap:anywhere; }
+.romdeck-store-preflight small,.romdeck-checks small { display:block; line-height:1.35; }
+.romdeck-checks { display:grid; gap:4px; color:#ffc2c2; }
+.romdeck-track { background:#30465d; border-radius:8px; height:7px; overflow:hidden; margin:12px 0; }
+.romdeck-track>div {height:100%;background:var(--rd-accent);transition:width .25s;}
+.romdeck-track-indeterminate>div {width:30%;animation:romdeck-indeterminate 1.4s ease-in-out infinite;}
+@keyframes romdeck-indeterminate { from { transform:translateX(-100%); } to { transform:translateX(340%); } }
+@media (prefers-reduced-motion: reduce) { .romdeck-track-indeterminate>div { animation:none; width:100%; opacity:.45; } }
+.romdeck-input { margin:10px 0; width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:end; }
+.romdeck-input>div:first-child { min-width:0; }
+/* Visual check 25/12/2026: the label written by ROMDeck took the first column and pushed the field into the narrow `auto`
+   one (an empty 58 px box). The label spans the whole row; the field below it gets the wide column again. */
+.romdeck-input>.romdeck-field-label { grid-column:1/-1; }
+.romdeck-input>.romdeck-field-label+div { min-width:0; }
+.romdeck-input-clear { align-self:end; min-height:52px; }
+.romdeck-root input,.romdeck-root textarea{min-height:52px!important;box-sizing:border-box}
+.romdeck-settings {max-width:1400px}
+.romdeck-system-browser{margin:12px 0 18px;padding:16px;border:1px solid var(--rd-border-soft);border-radius:16px;background:rgba(18,36,55,.72)}.romdeck-system-browser .romdeck-filter-toolbar{margin-bottom:4px}.romdeck-settings-jumps{position:sticky;top:8px;z-index:3;padding:8px;background:var(--rd-sticky);border:1px solid var(--rd-border-strong);border-radius:13px}.romdeck-settings h3{scroll-margin-top:90px;padding:12px 14px;border-left:3px solid var(--rd-accent);border-radius:8px;background:rgba(20,38,58,.7)}
+.romdeck-storage-ready,.romdeck-storage-offline{display:block;margin:-3px 0 10px;padding:8px 10px;border-radius:8px;line-height:1.35}.romdeck-storage-ready{color:#d9fff1;background:#17372f;border:1px solid var(--rd-ready-border)}.romdeck-storage-offline{color:var(--rd-warning-text);background:var(--rd-warning-bg);border:1px solid var(--rd-warning-border)}
+.romdeck-store-status { display:flex; flex-wrap:wrap; gap:10px; margin:-5px 0 12px; }
+.romdeck-store-status span { background:var(--rd-surface-raised); border:1px solid var(--rd-border); padding:8px 11px; border-radius:999px; color:#b8cbd6; }
+.romdeck-store-status strong { color:#fff; }
+.romdeck-readiness { display:flex; gap:12px; align-items:flex-start; margin:7px 0; padding:9px 11px; border:1px solid var(--rd-border); border-radius:8px; }
+.romdeck-readiness strong { min-width:145px; }
+.romdeck-readiness small,.romdeck-controller small { display:block; color:var(--rd-text-muted); margin-top:5px; }
+.romdeck-readiness-ready, .romdeck-readiness-not_required { border-color:var(--rd-ready-border); }
+.romdeck-readiness-missing { border-color:#a34c55; }
+.romdeck-readiness-unverified { border-color:var(--rd-warning-border); }
+.romdeck-steam { margin:14px 0; padding:12px; border:1px solid var(--rd-border-info); border-radius:10px; background:var(--rd-surface); }
+.romdeck-play-bar { margin:12px 0 4px; }
+.romdeck-file-actions { margin:14px 0; padding:12px; border:1px solid var(--rd-border-info); border-radius:10px; background:var(--rd-surface); }
+.romdeck-file-actions h4 { flex-basis:100%; margin:0; }
+.romdeck-decklink-invite,.romdeck-uninstall { margin:14px 0; padding:12px; border:1px solid var(--rd-border-info); border-radius:10px; background:var(--rd-surface); }
+.romdeck-disc-members { margin:14px 0; padding:12px; border:1px solid var(--rd-border-info); border-radius:10px; background:var(--rd-surface); }
+.romdeck-uninstall { border-color:var(--rd-danger-border); }
+.romdeck-decklink-invite h4,.romdeck-uninstall h4,.romdeck-steam h4 { margin:0 0 8px; }
+.romdeck-steam h4 { margin:0 0 8px; }
+.romdeck-feedback,.romdeck-controller { margin:14px 0; padding:12px; border-radius:10px; background:var(--rd-surface); }
+.romdeck-feedback { border:1px solid var(--rd-warning-border); }
+.romdeck-controller { border:1px solid var(--rd-border-info); }
+.romdeck-feedback h4,.romdeck-controller h4 { margin:0 0 8px; }
+.romdeck-feedback>div { margin:7px 0; }
+.romdeck-feedback code,.romdeck-controller code { color:#ffd58c; }
+@media(max-width:850px){.romdeck-layout{grid-template-columns:1fr}.romdeck-nav{flex-direction:row;flex-wrap:wrap}.romdeck-stats{grid-template-columns:repeat(2,1fr)}.romdeck-root{padding:calc(var(--rd-steam-header-height) + 12px) 15px 48px}.romdeck-top{gap:12px}.romdeck-top h1{font-size:30px}.romdeck-top-actions .romdeck-back-action{min-width:116px!important}}
+
+.romdeck-detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;color:var(--rd-text-soft)}.romdeck-detail-toolbar>.Panel{box-sizing:border-box!important;margin:0!important}.romdeck-detail-back{min-width:190px!important}.romdeck-detail-hero-wide{background-size:cover!important;background-position:center!important}.romdeck-detail-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start;padding:18px;border:1px solid var(--rd-border-strong);border-radius:18px;background:linear-gradient(145deg,#1b3047,#101d2e)}
+.romdeck-detail-cover-frame{width:200px;aspect-ratio:3/4;border-radius:13px;overflow:hidden;background:var(--rd-surface-deep);box-shadow:0 16px 38px rgba(0,0,0,.34)}
+.romdeck-cover{display:block;width:100%;height:100%;object-fit:contain;border-radius:10px;background:var(--rd-surface-deep)}
+.romdeck-detail-placeholder{width:100%;height:100%;aspect-ratio:auto;margin:0}
+.romdeck-detail-copy{min-width:0}.romdeck-detail-copy h3{font-size:34px;line-height:1.08;margin:6px 0 12px}.romdeck-detail-platform{color:var(--rd-accent);font-size:16px;font-weight:850;letter-spacing:0;text-transform:none}.romdeck-synopsis{font-size:16px;line-height:1.55;color:#d7e5ec}
+.romdeck-metadata{margin:12px 0;padding:12px;border:1px solid var(--rd-border);border-radius:10px;background:var(--rd-surface)}
+.romdeck-metadata p{margin:5px 0}.romdeck-metadata small{color:var(--rd-text-muted)}
+.romdeck-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px;clear:both}
+.romdeck-gallery-shot{display:block;min-width:0;padding:0;border:2px solid transparent;border-radius:10px;background:var(--rd-surface-deep);overflow:hidden;cursor:pointer}.romdeck-gallery-shot:focus,.romdeck-gallery-shot.gpfocus{border-color:var(--rd-accent);box-shadow:inset 0 0 0 3px var(--cx-accent,#74efd1)}
+.romdeck-gallery-shot img{display:block;width:100%;height:120px;object-fit:cover;background:var(--rd-surface-deep)}
+.romdeck-screenshot-dialog{width:min(1180px,96vw);align-items:center}.romdeck-screenshot-dialog>img{display:block;max-width:100%;max-height:76vh;object-fit:contain;border-radius:12px;background:#05090f}.romdeck-screenshot-dialog>.Panel{align-self:center;margin-top:14px}
+.romdeck-game-detail{max-width:980px;margin-top:6px;padding-top:8px;border-top:0}
+.romdeck-game-detail>h3{font-size:30px;line-height:1.12;margin-top:18px}.romdeck-release-card{padding:16px;border-radius:14px;background:linear-gradient(145deg,#182a3e,#122033)}
+.romdeck-title-tags{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 13px}
+.romdeck-title-tags span{font-size:16px;color:#c6d7e2;background:#22354a;border:1px solid var(--rd-border);border-radius:999px;padding:5px 9px}
+.romdeck-launch-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:var(--cx-ink,#03080f)}
+.romdeck-launch-dialog{box-sizing:border-box;width:min(1200px,96vw);max-height:92vh;overflow:auto;padding:26px;border:1px solid #557795;border-radius:22px;background:linear-gradient(145deg,#172a40,#0b1523);box-shadow:0 28px 90px #000;color:var(--rd-text)}
+.romdeck-launch-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:2px 6px 0;overflow:visible}.romdeck-launch-heading>*{min-width:0}.romdeck-launch-heading>span{flex:0 0 auto;max-width:45%;padding-inline:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.romdeck-launch-heading .romdeck-eyebrow{padding-inline-start:2px;text-indent:0;letter-spacing:0}.romdeck-launch-heading h2{margin:0;font-size:30px}.romdeck-launch-heading>span{color:var(--rd-accent)}
+.romdeck-player-stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0}.romdeck-player-stepper strong{min-width:130px;text-align:center;font-size:22px}
+.romdeck-controller-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.romdeck-controller-slot{display:flex;flex-direction:column;gap:5px;min-height:92px;padding:14px;border:1px solid #45637f;border-radius:12px;background:#122238}.romdeck-controller-slot b{color:var(--rd-accent)}.romdeck-controller-slot small{color:#aebfce}
+.romdeck-controller-slot.romdeck-controller-verified{border-color:#69dbb7;background:#14302f}.romdeck-controller-probe{display:grid;grid-template-columns:minmax(210px,auto) minmax(0,1fr);align-items:center;gap:12px;margin:10px 0}.romdeck-controller-probe small{color:#c7d6e2}
+.romdeck-controller-assignment{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;min-width:0;overflow:hidden}.romdeck-controller-assignment .romdeck-action{box-sizing:border-box!important;inline-size:48px!important;min-inline-size:48px!important;max-inline-size:48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;padding:0!important}.romdeck-controller-assignment span{min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center;white-space:nowrap}.romdeck-controller-assignment .romdeck-action.romdeck-controller-vibrate{grid-column:1/-1;justify-self:center;inline-size:auto!important;min-inline-size:max-content!important;max-inline-size:100%!important;width:auto!important;min-width:max-content!important;max-width:100%!important;height:44px!important;padding:0 22px!important;white-space:nowrap}.romdeck-controller-help{margin:9px 0 0;color:var(--rd-text-muted);text-align:center}
+.romdeck-topology,.romdeck-launch-summary{margin:15px 0;padding:13px;border:1px solid var(--rd-border);border-radius:12px;background:var(--rd-surface)}.romdeck-topology p{margin:6px 0}.romdeck-topology small{color:var(--rd-text-muted)}.romdeck-launch-summary{display:flex;justify-content:space-between;gap:14px}
+.romdeck-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.romdeck-mode-grid .romdeck-action{width:100%;min-height:76px}.romdeck-mode-grid small{color:var(--rd-text-muted)}.romdeck-mode-selected{box-shadow:inset 0 0 0 2px var(--rd-accent)!important;background:#244b52!important}
+.romdeck-layout-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}.romdeck-layout-choice .romdeck-action{box-sizing:border-box;width:100%;min-height:70px}.romdeck-layout-choice small{color:var(--rd-text-muted)}
+.romdeck-controller-art{display:block;height:72px;margin:2px auto;width:min(180px,100%);filter:drop-shadow(0 8px 8px #0008)}.romdeck-player-layouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px;width:100%}.romdeck-player-layouts .romdeck-action,.romdeck-layout-choice .romdeck-action{display:flex;align-items:center;gap:8px;justify-content:flex-start;padding:7px 9px;text-align:left}.romdeck-player-layouts .romdeck-controller-art,.romdeck-layout-choice .romdeck-controller-art{flex:0 0 74px;height:42px;margin:0;width:74px}.romdeck-controller-type-selected{background:var(--rd-active)!important;border-color:var(--rd-accent)!important;box-shadow:inset 4px 0 0 var(--rd-accent)!important;font-weight:800!important}.romdeck-controller-slot{background:linear-gradient(145deg,#162631,#0c151d)}
+.romdeck-controller-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}.romdeck-controller-tool{border:1px solid #38566d;border-radius:12px;background:#0d1b27;padding:10px}.romdeck-controller-tool>strong{color:#8ee5ff}.romdeck-controller-tool .romdeck-actions{gap:7px;margin:8px 0}.romdeck-controller-tool .romdeck-action{min-height:48px}.romdeck-controller-live{display:flex;flex-direction:column;gap:4px;border-left:3px solid var(--rd-live);padding:7px 10px;background:#102a2a}.romdeck-controller-live span{color:#b9ffe8;font-weight:700}.romdeck-controller-live small{color:#adc2ce}
+.romdeck-face-editor{margin:9px 0;padding:9px;border:1px solid #2f5269;border-radius:10px;background:#112334}.romdeck-face-editor>small{display:block;margin-bottom:7px;color:#bcd0dc}.romdeck-face-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.romdeck-face-grid .romdeck-action{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:6px}.romdeck-face-grid b{color:var(--rd-live)}.romdeck-face-grid span{white-space:nowrap}.romdeck-controller-preset{margin:12px 0;padding:12px;border:1px solid #42647c;border-radius:12px;background:#102033}.romdeck-controller-preset>small{color:#adc2ce}.romdeck-controller-preset .romdeck-actions{margin:8px 0}
+.romdeck-controller-tuning{margin:9px 0;padding:9px;border:1px solid #4a607a;border-radius:10px;background:#161f34}.romdeck-controller-tuning>small{color:#bcd0dc}.romdeck-deadzone{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin:7px 0}.romdeck-deadzone span{text-align:center}.romdeck-deadzone .romdeck-action{box-sizing:border-box!important;min-width:48px!important;width:48px!important;padding:0!important}
+@media(max-height:850px){.romdeck-launch-overlay{padding:16px}.romdeck-launch-dialog{max-height:96vh;padding:18px 22px}.romdeck-launch-dialog>p{margin:8px 0}.romdeck-launch-heading h2{font-size:26px}.romdeck-player-stepper{margin:10px 0}.romdeck-controller-slot{min-height:70px;padding:10px}.romdeck-topology,.romdeck-launch-summary{margin:9px 0;padding:10px}.romdeck-launch-dialog h3{margin:12px 0 8px}.romdeck-mode-grid .romdeck-action{min-height:64px}.romdeck-launch-dialog>.romdeck-actions{margin:8px 0 0}}
+@media(max-width:1100px){.romdeck-layout{grid-template-columns:190px minmax(0,1fr);gap:16px}.romdeck-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}.romdeck-root{padding:calc(var(--rd-steam-header-height) + 14px) 20px 56px}.romdeck-main{padding:18px}}
+@media(max-width:850px){.romdeck-layout{grid-template-columns:1fr}.romdeck-nav{position:static;flex-direction:row;flex-wrap:wrap}.romdeck-stats{grid-template-columns:repeat(2,1fr)}.romdeck-root{padding:calc(var(--rd-steam-header-height) + 12px) 15px 48px}.romdeck-filter-section{grid-template-columns:1fr;gap:2px}.romdeck-detail-hero{grid-template-columns:1fr}.romdeck-detail-cover-frame{width:min(200px,100%)}.romdeck-detail-toolbar{align-items:stretch;flex-direction:column}.romdeck-mode-grid{grid-template-columns:1fr}.romdeck-layout-choice{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.romdeck-launch-summary,.romdeck-launch-heading{flex-direction:column}.romdeck-launch-heading>span{max-width:100%}.romdeck-launch-dialog{padding:18px}}
+@media(max-width:850px){.romdeck-controller-probe{grid-template-columns:1fr}}
+/* Theme hooks (GD-): every colour above reads local --rd-* tokens. A
+   higher-contrast request only changes ROMDeck, never Steam or other plugins. */
+/* Audit R-11 (18/11/2026): secondary text floor 14 px, read at 2-3 m on a living-room TV. */
+.romdeck-root small{font-size:16px}
+/* Audit U-01: library sheet groups. */
+.romdeck-detail-group{margin:12px 0;border:1px solid var(--rd-border);border-radius:14px;background:var(--rd-surface-raised)}
+.romdeck-detail-group-toggle{text-align:left!important}
+.romdeck-detail-group-toggle .romdeck-detail-group-title{font-size:18px;font-weight:800}
+.romdeck-detail-group-toggle small{margin-left:10px;color:var(--rd-text-soft)}
+.romdeck-detail-group-body{padding:4px 14px 14px}
+.romdeck-catalog-technical-line{display:block;overflow-wrap:anywhere;margin:2px 0}
+.romdeck-detail-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.romdeck-detail-facts span{font-size:16px;color:#c6d7e2;background:#22354a;border:1px solid var(--rd-border);border-radius:999px;padding:5px 10px}
+.romdeck-readiness-line{font-size:16px;margin:0 0 10px;color:var(--rd-text-muted)}
+.romdeck-library-hero .romdeck-play-bar{margin-top:6px}
+.romdeck-file-path{display:block;overflow-wrap:anywhere}
+.romdeck-neutral-action{background:var(--rd-surface)!important;color:var(--rd-text)!important}
+/* Audit O-02/O-03: toggles and folder lists in Settings. */
+.romdeck-toggle{margin:8px 0;border:1px solid var(--rd-border);border-radius:12px;background:var(--rd-surface-raised);padding:0 10px}
+.romdeck-toggle .romdeck-toggle-action{width:100%}.romdeck-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}.romdeck-toggle-label{font-weight:700;text-align:left}.romdeck-toggle-state{flex:none;min-width:88px;padding:3px 10px;border-radius:999px;border:1px solid var(--rd-border);font-size:16px;font-weight:800;text-align:center}.romdeck-toggle-on .romdeck-toggle-state{background:var(--rd-accent);border-color:transparent;color:var(--rd-on-primary)}.romdeck-toggle-description{display:block;margin-top:4px;text-align:left;font-size:16px;opacity:.78;white-space:normal}
+.romdeck-value-list{margin:12px 0;padding:10px 12px;border:1px solid var(--rd-border);border-radius:12px;background:var(--rd-surface-raised)}
+.romdeck-value-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid rgba(255,255,255,.07);padding:6px 0}
+.romdeck-value-row span{overflow-wrap:anywhere;font-size:16px}
+.romdeck-value-row small{display:block}
+.romdeck-value-row .romdeck-storage-ready,.romdeck-value-row .romdeck-storage-offline{display:inline-block;width:auto;margin:4px 0 0;padding:2px 10px;border-radius:999px}
+.romdeck-value-row-actions{display:flex;gap:8px}
+.romdeck-value-input{display:grid;gap:6px}
+
+.romdeck-filter-tools{display:flex;gap:8px}
+/* Visual pass, 25/11/2026: « .romdeck-filter-toolbar>div » made the tools a grid and stacked them. */
+.romdeck-filter-toolbar>.romdeck-filter-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}.romdeck-filter-tools .romdeck-advanced-filter-toggle{padding:0}
+/* The sticky jump bar (two rows since 11 sections) hid the section it jumped to and the
+   control the controller focused right under it (test machine, 18/11/2026). */
+.romdeck-settings h3[id]{scroll-margin-top:150px}
+.romdeck-root:has(.romdeck-settings-jumps){scroll-padding-top:calc(var(--rd-steam-header-height) + 150px)}
+.romdeck-catalog-setup{max-width:760px;padding:20px;border:1px solid var(--rd-border-strong);border-radius:16px;background:var(--rd-surface-raised)}
+.romdeck-catalog-setup p{font-size:16px;line-height:1.5;color:var(--rd-text-muted)}
+@media (prefers-contrast:more){.romdeck-root{--rd-text-muted:#e4edf3;--rd-text-soft:#d6e2ea;--rd-border:#7f95ad;--rd-border-soft:#7f95ad;--rd-border-strong:#9ab0c6;--rd-focus:#ffffff}}
+
+.romdeck-error-tech{display:block;margin-top:4px;opacity:.72;font-size:16px;overflow-wrap:anywhere}
+.romdeck-provider-note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;opacity:.8}
+.romdeck-asset-summary{display:block;font-weight:600;opacity:.9}
+
+.romdeck-screenshot-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}
+/* Hidden separator: read by the focus and screen readers, not shown. */
+.romdeck-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 21/11/2026 (test console pass): a button wider than its card (« Configurer » in Systèmes) stays inside it. */
+.romdeck-grid .Panel,.romdeck-system .Panel{max-width:100%;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+/* The row of consoles scrolls sideways (Bibliothèque, Découvrir): its right edge fades so it reads as « more ». */
+.romdeck-system-filter{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);padding-right:48px}
+
+/* Public rooms (request 22/11 21:10 UTC): GameDeck's pills and colours (rc678), text always shown. */
+.romdeck-public-lobbies .romdeck-lobby { display:flex; flex-direction:column; align-items:flex-start; text-align:left; margin:4px 0; }
+.romdeck-lobby-name { font-weight:700; font-size:16px; }
+.romdeck-lobby-pills { display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
+.romdeck-pill { padding:1px 8px; border-radius:10px; font-size:16px; white-space:nowrap; color:#fff; background:color-mix(in srgb, currentColor 12%, transparent); }
+.romdeck-pill-empty { opacity:.7; }
+.romdeck-pill-open { background:#1f6f43; }
+.romdeck-pill-almost { background:#9a5b00; }
+.romdeck-pill-full { background:#9c2b2b; }
+.romdeck-pill-locked { background:#5b5b66; }
+.romdeck-lobby-locked { opacity:.6; }
+.romdeck-lobby-detail { font-size:16px; opacity:.75; }
+.romdeck-lobby-filters { display:flex; flex-wrap:wrap; gap:6px; }
+.romdeck-lobby-filters .romdeck-lobby-filter { flex:1 1 180px; min-height:44px; }
+.romdeck-game-supplements .romdeck-game-supplement { display:flex; flex-direction:column; align-items:flex-start; text-align:left; margin:4px 0; }
+.romdeck-phone-entry { display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:8px; }
+.romdeck-phone-entry .romdeck-qr { width:220px; height:220px; background:#fff; border-radius:8px; }
+/* test console, 23/11/2026: decorated room names and descriptions took three or four lines per room. */
+.romdeck-public-lobbies .romdeck-lobby-name { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.romdeck-public-lobbies .romdeck-lobby-detail { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.8; }
+/* Navigation pass (25/11/2026): Discover's starting consoles ran in one line to x = 2768 px on a 1280 px screen. They wrap,
+   and the grid navigation (page.tsx) moves between their lines. */
+.romdeck-store-entry { flex-wrap:wrap!important; overflow:visible!important; max-height:none!important; row-gap:8px; }
+/* Owner, test console 25/11/2026 (« les boutons sont coupés ») : Decky's ButtonItem puts every button in Steam's gamepad row
+   (.Panel: dark box, 12 px padding, focus gradient). That dark box was wider or narrower than its button (menu: 160 px
+   buttons in 153 px boxes) and, 76 px tall in the 54 px console row, clipped the focused chip top and bottom.
+   ROMDeck's buttons are drawn alone; their own focus style stays. */
+.romdeck-root .Panel:has(>div .romdeck-action){background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important;min-width:0}
+.romdeck-root .Panel:has(>div .romdeck-action)::before,.romdeck-root .Panel:has(>div .romdeck-action)::after{display:none!important}
+/* test machine, 01/12/2026: the rule above also made the two sticky bars (Settings jumps, Downloads filters) transparent, so
+   the section scrolling under them showed through their buttons. They keep their opaque background and border. */
+.romdeck-root .romdeck-main .Panel:is(.romdeck-settings-jumps,.romdeck-job-filters){background:var(--rd-panel)!important;border:1px solid var(--rd-border-strong)!important;padding:8px!important;box-shadow:0 8px 18px rgba(0,0,0,.35)!important}
+.romdeck-root .romdeck-settings-jumps{-webkit-mask-image:none;mask-image:none;padding-right:8px}
+/* test console « Nova » theme (01/12/2026): its colour tokens on :root (--gamedeck-accent, --gamedeck-on-accent)
+   lead ROMDeck's accent and focus ring; without the theme, ROMDeck's own colours. Since 07/12/2026 the console charter's
+   tokens (--cx-accent, --cx-on-accent, set in ConsoleDeck › Appearance) come first, with the same fallbacks. Steam keeps colouring the focused button. */
+/* test console review, 25/11/2026: a selected mode button (« Arrêter le test ») with the focus showed dark green text on green. */
+.romdeck-root .romdeck-mode-selected.gpfocus,.romdeck-root .romdeck-mode-selected:focus,.romdeck-root .romdeck-mode-selected:focus-visible{background:var(--cx-accent,var(--gamedeck-accent,#74efd1))!important;color:var(--cx-on-accent,var(--gamedeck-on-accent,#032019))!important;box-shadow:inset 0 0 0 3px var(--cx-on-accent,#032019)!important}
+/* test console review, 25/11/2026: « ▴ Masquer les options avancées » spanned the whole width, so Steam's D-pad (nearest centre)
+   went down to « Tester la vibration », the third button. It now sits left, above « Tester les boutons ». */
+.romdeck-root .Panel:has(>div .romdeck-launch-advanced){width:max-content!important;max-width:100%}
+.romdeck-root .romdeck-launch-advanced{width:auto!important}
+/* 01/12/2026: last launch output on the game page (read only, kept on the console). */
+.romdeck-launch-output{display:grid;gap:8px;margin:8px 0}
+.romdeck-netplay-role{display:grid;gap:4px;margin:8px 0}
+.romdeck-netplay-role p{margin:0}
+.romdeck-launch-output pre{margin:0;padding:10px 12px;border:1px solid var(--rd-border-strong);border-radius:10px;background:var(--rd-surface-deep);color:var(--rd-text-muted);font:16px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+/* test console visual pass, 12/12/2026 (1500 × 844). a library title gets three lines (« Chou Kowai Hanashi
+   DS: A… » was cut at two). the console charter's ink ground (--cx-ink) instead of the navy gradient, and the focus
+   is a ring on a lighter ground (--cx-ring, --cx-surface-focus) instead of a button filled with mint; the one main button of
+   a screen stays filled. the featured banner's button spans its width over an opaque shade. the console row
+   wraps on several lines instead of running off the right edge. */
+.romdeck-root{background:var(--cx-ink,#0d0c0a)}
+.romdeck-root .romdeck-action.gpfocus:not(.romdeck-primary-action):not(.romdeck-mode-selected),.romdeck-root .romdeck-action:focus-visible:not(.romdeck-primary-action):not(.romdeck-mode-selected){background:var(--cx-surface-focus,rgba(116,239,209,.16))!important;color:var(--rd-text)!important;outline:none!important;box-shadow:inset 0 0 0 2px var(--cx-accent,#74efd1)!important}
+.romdeck-featured{flex-direction:column;align-items:stretch}
+.romdeck-featured-shade{background:linear-gradient(0deg,rgba(8,14,22,.94),rgba(8,14,22,.55) 55%,rgba(8,14,22,.25)),linear-gradient(90deg,rgba(8,14,22,.85),rgba(8,14,22,.2))}
+.romdeck-featured>.Panel{width:100%}
+.romdeck-root .romdeck-featured-action{width:100%}
+.romdeck-root .romdeck-featured-action:not(.gpfocus){background:rgba(8,14,22,.94)!important;color:var(--rd-text)!important;box-shadow:inset 0 0 0 1px var(--rd-border-strong)!important}
+.romdeck-root .romdeck-platform-filter{flex-wrap:wrap!important;max-height:none!important;overflow:visible!important;row-gap:8px;-webkit-mask-image:none;mask-image:none;padding-right:0}
+/* Console review, 12/12/2026, point 7 (NAV-12) and point 11: the menu's open section and focus now follow charter § 14, in
+   the block of 26/12/2026 at the end of this file. */
+/* Design review (20/12/2026): the focus is mint without a theme too, and drawn INSIDE the element (inset ring, negative
+   outline offset): a theme that clips the field (« Round » puts overflow:hidden on Steam's Field) can no longer cut it.
+   Never white, #f1f6fc nor blue as a fallback. */
+.romdeck-root .romdeck-field-label{font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--rd-text-muted);margin:0 0 6px}
+/* test console 20/12/2026: whatever label Steam draws inside the page stays in normal case at 16 px. */
+.romdeck-root .DialogLabel{text-transform:none!important;font-size:16px!important;letter-spacing:0!important}
+/* 21/12/2026: native PC version on a game's page; the sheet that places a ROM for another plugin. */
+.romdeck-native-ports{margin:12px 0;padding:12px 16px;border:1px solid #3d5e7a;border-radius:14px;background:#0f1d2e}
+.romdeck-native-ports h4{margin:0 0 6px;font-size:18px}
+.romdeck-native-ports small,.romdeck-native-other{font-size:16px}
+.romdeck-native-line{margin:6px 0;font-size:16px;overflow-wrap:anywhere}
+.romdeck-handoff-sheet{display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--rd-text,#e8f1f8)}
+.romdeck-handoff-sheet h2{margin:0;font-size:24px}
+.romdeck-handoff-sheet p{margin:4px 0;font-size:16px;overflow-wrap:anywhere}
+/* Visual check 25/12/2026: on « Jouer », already mint, the global 3 px mint outline covered the dark inner ring, and the
+   focused button looked like the others. On a primary action the outline is dark. */
+.romdeck-root .romdeck-primary-action.gpfocus,.romdeck-root .romdeck-primary-action:focus{outline-color:var(--rd-on-primary)!important}
+/* Charter review of 26/12/2026 (photo of alpha.481):
+   - inks and surfaces of the console: the page on --cx-ink, panels and cards on --cx-raised, never the grey-green mixes;
+   - the left menu (charter § 14): rows without a ground at rest; the open section a 4 px bar on the left and its words in
+     the place's hue (--cx-place); the focus an accent fill, without the bar;
+   - the page's font is inherited (the menu's buttons and the content were in two fonts);
+   - 24 px between the recent games and the figures « Jeux locaux / à découvrir / Espace »;
+   - the ring of a focused cover is --cx-ring-art (no glow), drawn inside the cover's frame so nothing clips it. */
+.romdeck-root .romdeck-main{background:var(--cx-surface,rgba(238,235,228,.06));border-color:var(--cx-line,rgba(238,235,228,.1))}
+.romdeck-root .romdeck-main h3{color:var(--rd-text)}
+.romdeck-root .romdeck-release-card{background:var(--rd-panel)}
+.romdeck-root .romdeck-nav{background:transparent;border-color:transparent;padding-left:0;padding-right:0}
+.romdeck-root .romdeck-nav .romdeck-action{background:transparent!important;box-shadow:none!important;color:var(--rd-text)!important}
+.romdeck-root .romdeck-nav .romdeck-action.romdeck-active{background:transparent!important;box-shadow:inset 4px 0 0 var(--cx-place,var(--rd-accent))!important;color:var(--cx-place,var(--rd-accent))!important;font-weight:800!important}
+.romdeck-root .romdeck-nav .romdeck-action.gpfocus:not(.romdeck-primary-action):not(.romdeck-mode-selected),.romdeck-root .romdeck-nav .romdeck-action:focus-visible:not(.romdeck-primary-action):not(.romdeck-mode-selected),.romdeck-root .romdeck-nav .romdeck-action.romdeck-active.gpfocus:not(.romdeck-primary-action):not(.romdeck-mode-selected),.romdeck-root .romdeck-nav .romdeck-action.romdeck-active:focus-visible:not(.romdeck-primary-action):not(.romdeck-mode-selected){background:var(--cx-accent,var(--rd-accent))!important;color:var(--cx-on-accent,var(--rd-on-primary))!important;box-shadow:none!important;outline:none!important}
+.romdeck-root .DialogButton{font-family:inherit}
+.romdeck-root button{font-family:inherit}
+.romdeck-root input{font-family:inherit}
+.romdeck-root select{font-family:inherit}
+.romdeck-root textarea{font-family:inherit}
+.romdeck-root .romdeck-stats{margin-top:24px}
+.romdeck-root .romdeck-cover-frame::after,.romdeck-root .romdeck-resume-cover::after{content:'';position:absolute;inset:5px;z-index:3;border-radius:6px;pointer-events:none;box-shadow:var(--romdeck-cover-ring,none)}
+.romdeck-root .romdeck-game:focus-within .romdeck-cover-frame,.romdeck-root .romdeck-game.gpfocuswithin .romdeck-cover-frame,.romdeck-root .romdeck-resume-card:focus-within .romdeck-resume-cover,.romdeck-root .romdeck-resume-card.gpfocuswithin .romdeck-resume-cover{--romdeck-cover-ring:var(--cx-ring-art,0 0 0 3px #0d0c0a,0 0 0 5px #eeebe4)}

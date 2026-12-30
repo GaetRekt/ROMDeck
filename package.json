@@ -1,0 +1,37 @@
+{
+  "name": "romdeck",
+  "version": "0.10.0-alpha.488",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GaetRekt/ROMDeck.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c scripts/rollup.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:backend": "python3 -m unittest discover -s tests -v",
+    "check": "npm run typecheck && npm run test:backend && python3 scripts/check_contract.py && npm run build && python3 scripts/third_party_notices.py --check"
+  },
+  "dependencies": {
+    "@decky/api": "1.1.3",
+    "@decky/ui": "5.0.4",
+    "qrcode-generator": "1.4.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.5.0",
+    "tslib": "^2.7.0"
+  },
+  "devDependencies": {
+    "@decky/rollup": "^1.0.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "rollup": "^4.32.0",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
+  "packageManager": "npm@12.2.2"
+}

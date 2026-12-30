@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "checked": "2026-12-21",
+  "about": "Native PC ports that run from a game file the player owns. Facts read on each project's own repository (licence, accepted game versions, expected file). Installation is left to the console's store, with a SHA-256 digest of the download.",
+  "ports": [
+    {
+      "id": "ship-of-harkinian",
+      "name": "Ship of Harkinian",
+      "game": "The Legend of Zelda: Ocarina of Time",
+      "system": "n64",
+      "match": {"n64_ids": ["ZL"], "regions": ["E", "P", "J"]},
+      "hashes": {"sha1": [
+        {"label": "NTSC 1.0 (US)", "value": "ad69c91157f6705e8ab06c79fe08aad47bb57ba7"},
+        {"label": "NTSC 1.1 (US)", "value": "d3ecb253776cd847a5aa63d859d8c89a2f37b364"},
+        {"label": "NTSC 1.2 (US)", "value": "41b3bdc48d98c48529219919015a1af22f5057c2"},
+        {"label": "NTSC 1.0 (JP)", "value": "c892bbda3993e66bd0d56a10ecd30b1ee612210f"},
+        {"label": "NTSC 1.1 (JP)", "value": "dbfc81f655187dc6fefd93fa6798face770d579d"},
+        {"label": "NTSC 1.2 (JP)", "value": "fa5f5942b27480d60243c2d52c0e93e26b9e6b86"},
+        {"label": "PAL 1.0", "value": "328a1f1beba30ce5e178f031662019eb32c5f3b5"},
+        {"label": "PAL 1.1", "value": "cfbb98d392e4a9d39da8285d10cbef3974c2f012"},
+        {"label": "NTSC GC (US)", "value": "b82710ba2bd3b4c6ee8aa1a7e9acf787dfc72e9b"},
+        {"label": "NTSC MQ (US)", "value": "8b5d13aac69bfbf989861cfdc50b1d840945fc1d"},
+        {"label": "NTSC GC (JP)", "value": "0769c84615422d60f16925cd859593cdfa597f84"},
+        {"label": "NTSC MQ (JP)", "value": "dd14e143c4275861fe93ea79d0c02e36ae8c6c2f"},
+        {"label": "PAL GC", "value": "0227d7c0074f2d0ac935631990da8ec5914597b4"},
+        {"label": "PAL MQ", "value": "f46239439f59a2a594ef83cf68ef65043b1bffe2"}
+      ]},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "z64"},
+      "project_url": "https://github.com/HarbourMasters/Shipwright",
+      "licence": "",
+      "licence_assets": "CC-BY-NC-4.0",
+      "source": "README.md, docs/supportedHashes.json, ASSETS-LICENSE.md",
+      "linux": "release",
+      "recommended": true
+    },
+    {
+      "id": "2-ship-2-harkinian",
+      "name": "2 Ship 2 Harkinian",
+      "game": "The Legend of Zelda: Majora's Mask",
+      "system": "n64",
+      "match": {"n64_ids": ["ZS"], "regions": ["E"]},
+      "hashes": {"sha1": [
+        {"label": "NTSC-U 1.0", "value": "d6133ace5afaa0882cf214cf88daba39e266c078"},
+        {"label": "NTSC-U GC", "value": "9743aa026e9269b339eb0e3044cd5830a440c1fd"}
+      ]},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "z64"},
+      "project_url": "https://github.com/2ship2harkinian/2ship2harkinian",
+      "licence": "CC0-1.0",
+      "source": "README.md, docs/supportedHashes.json, LICENSE",
+      "linux": "release",
+      "recommended": true
+    },
+    {
+      "id": "zelda64-recompiled",
+      "name": "Zelda 64: Recompiled",
+      "game": "The Legend of Zelda: Majora's Mask",
+      "system": "n64",
+      "match": {"n64_ids": ["ZS"], "regions": ["E"]},
+      "hashes": {},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "any"},
+      "project_url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+      "licence": "GPL-3.0",
+      "source": "README.md (North American N64 version only, other formats converted), COPYING",
+      "linux": "release",
+      "recommended": true
+    },
+    {
+      "id": "starship",
+      "name": "Starship",
+      "game": "Star Fox 64",
+      "system": "n64",
+      "match": {"n64_ids": ["FX"], "regions": ["E"]},
+      "hashes": {"sha1": [
+        {"label": "US 1.0", "value": "d8b1088520f7c5f81433292a9258c1184afa1457"},
+        {"label": "US 1.1", "value": "09f0d105f476b00efa5303a3ebc42e60a7753b7a"}
+      ]},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "z64"},
+      "project_url": "https://github.com/HarbourMasters/Starship",
+      "licence": "CC0-1.0",
+      "source": "README.md, LICENSE.md",
+      "linux": "release",
+      "recommended": true
+    },
+    {
+      "id": "spaghettikart",
+      "name": "SpaghettiKart",
+      "game": "Mario Kart 64",
+      "system": "n64",
+      "match": {"n64_ids": ["KT"], "regions": ["E"]},
+      "hashes": {"sha1": [
+        {"label": "US", "value": "579c48e211ae952530ffc8738709f078d5dd215e"}
+      ]},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "z64"},
+      "project_url": "https://github.com/HarbourMasters/SpaghettiKart",
+      "licence": "",
+      "source": "README.md (no licence file in the repository)",
+      "linux": "release",
+      "recommended": false
+    },
+    {
+      "id": "sm64coopdx",
+      "name": "sm64coopdx",
+      "game": "Super Mario 64",
+      "system": "n64",
+      "match": {"n64_ids": ["SM"], "regions": ["E"]},
+      "hashes": {"md5": [
+        {"label": "US", "value": "20b854b239203baf6c961b850a4a51a2"}
+      ]},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "z64"},
+      "project_url": "https://github.com/coop-deluxe/sm64coopdx",
+      "licence": "",
+      "source": "src/pc/rom_checker.cpp (US ROM only), no licence file in the repository",
+      "linux": "release",
+      "recommended": true
+    },
+    {
+      "id": "sm64ex",
+      "name": "sm64ex",
+      "game": "Super Mario 64",
+      "system": "n64",
+      "match": {"n64_ids": ["SM"], "regions": ["E"]},
+      "hashes": {"sha1": [
+        {"label": "US", "value": "9bef1128717f958171a4afac3ed78ee2bb4e86ce"}
+      ]},
+      "rom": {"expected_name": "baserom.us.z64", "picked_by_port": false, "format": "z64"},
+      "project_url": "https://github.com/sm64pc/sm64ex",
+      "licence": "",
+      "source": "Makefile (VERSION ?= us), sm64.us.sha1, extract_assets.py (baserom.<version>.z64), no licence file",
+      "linux": "source",
+      "recommended": false
+    },
+    {
+      "id": "perfect-dark-port",
+      "name": "Perfect Dark port",
+      "game": "Perfect Dark",
+      "system": "n64",
+      "match": {"n64_ids": ["PD"], "regions": ["E"]},
+      "hashes": {"md5": [
+        {"label": "US 1.1", "value": "e03b088b6ac9e0080440efed07c1e40f"},
+        {"label": "US 1.0", "value": "7f4171b0c8d17815be37913f535e4e93"}
+      ]},
+      "rom": {"expected_name": "pd.ntsc-final.z64", "folder": "data", "picked_by_port": false, "format": "z64"},
+      "project_url": "https://github.com/perfect-dark-pc-port/perfect_dark",
+      "licence": "MIT",
+      "source": "README.md (US 1.1 recommended, data/pd.ntsc-final.z64), LICENSE",
+      "linux": "release",
+      "recommended": true
+    },
+    {
+      "id": "zelda3",
+      "name": "zelda3",
+      "game": "The Legend of Zelda: A Link to the Past",
+      "system": "snes",
+      "match": {},
+      "hashes": {"sha1": [
+        {"label": "USA", "value": "6d4f10a8b10e10dbe624cb23cf03b88bb8252973"}
+      ]},
+      "rom": {"expected_name": "zelda3.sfc", "picked_by_port": false, "format": "any"},
+      "project_url": "https://github.com/snesrev/zelda3",
+      "licence": "MIT",
+      "source": "README.md, assets/util.py, LICENSE.txt",
+      "linux": "source",
+      "recommended": false
+    },
+    {
+      "id": "super-metroid-sm",
+      "name": "sm",
+      "game": "Super Metroid",
+      "system": "snes",
+      "match": {},
+      "hashes": {"sha1": [
+        {"label": "USA", "value": "da957f0d63d14cb441d215462904c4fa8519c613"}
+      ]},
+      "rom": {"expected_name": "sm.smc", "picked_by_port": false, "format": "any"},
+      "project_url": "https://github.com/snesrev/sm",
+      "licence": "MIT",
+      "source": "README.md, LICENSE.txt",
+      "linux": "source",
+      "recommended": false
+    },
+    {
+      "id": "super-mario-world-smw",
+      "name": "smw",
+      "game": "Super Mario World",
+      "system": "snes",
+      "match": {},
+      "hashes": {"sha1": [
+        {"label": "USA", "value": "6b47bb75d16514b6a476aa0c73a683a2a4c18765"}
+      ]},
+      "rom": {"expected_name": "smw.sfc", "picked_by_port": false, "format": "any"},
+      "project_url": "https://github.com/snesrev/smw",
+      "licence": "MIT",
+      "source": "README.md, assets/util.py, LICENSE.txt",
+      "linux": "source",
+      "recommended": false
+    },
+    {
+      "id": "opengoal-jak1",
+      "name": "OpenGOAL",
+      "game": "Jak and Daxter: The Precursor Legacy",
+      "system": "ps2",
+      "match": {"serials": ["SCUS-97124", "SCES-50361", "SCPS-15021"]},
+      "hashes": {},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "iso"},
+      "project_url": "https://github.com/open-goal/jak-project",
+      "licence": "ISC",
+      "source": "README.md (every retail PS2 build), decompiler/config/jak1/jak1_config.jsonc (expected_elf_name), LICENSE",
+      "linux": "release",
+      "recommended": true
+    },
+    {
+      "id": "opengoal-jak2",
+      "name": "OpenGOAL",
+      "game": "Jak II",
+      "system": "ps2",
+      "match": {"serials": ["SCUS-97265", "SCES-51608", "SCPS-15057", "SCKA-20010"]},
+      "hashes": {},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "iso"},
+      "project_url": "https://github.com/open-goal/jak-project",
+      "licence": "ISC",
+      "source": "README.md (every retail PS2 build), decompiler/config/jak2/jak2_config.jsonc (expected_elf_name), LICENSE",
+      "linux": "release",
+      "recommended": false
+    },
+    {
+      "id": "wario-land-shake-it-native-pc",
+      "name": "WarioRecomp",
+      "game": "Wario Land: Shake It!",
+      "system": "wii",
+      "match": {"serials": ["RWLE01"]},
+      "hashes": {},
+      "rom": {"expected_name": "", "picked_by_port": true, "format": "disc"},
+      "project_url": "https://github.com/santiagovalencia109/Wario-Land-Shake-It-Native-PC",
+      "licence": "GPL-3.0",
+      "source": "README.md (US RWLE01, unmodified; .iso, .wbfs, .ciso, .rvz; Linux experimental), LICENSE",
+      "linux": "experimental",
+      "recommended": false
+    }
+  ]
+}
