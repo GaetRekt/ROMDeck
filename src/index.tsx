@@ -6,7 +6,7 @@ import { ControllerArtwork, RomdeckPage, requestResume } from './page';
 import { applySteamGamePagePatch } from './steamGamePage';
 import { rpc, BackendBusyError, Overview, ControllerOverlay, LaunchNotice, Rom, serviceNotReady } from './rpc';
 import { ServiceUnavailablePanel } from './serviceState';
-import { PanelButton, QAM_FOCUS_CSS } from './uiControls';
+import { PanelButton } from './uiControls'; import { Panel } from './surface/index';
 import { readableTitle } from './romTitle';
 import { errorText } from './jobLabels';
 import { refreshLanguage, t, tx } from './i18n';
@@ -196,11 +196,11 @@ function Content() {
   },[overlayTesting,overlay?.active,overlay?.romId]);
   const displayedTestButtons=Array.from({length:Math.max(overlayTestButtons.length,overlayTestVgpButtons.length)},(_,index)=>Boolean(overlayTestButtons[index]||overlayTestVgpButtons[index]));
   const activeButtons=displayedTestButtons.map((active,index)=>active?['A','B','X','Y','L1','R1','L2','R2','−','＋','L3','R3','↑','↓','←','→'][index]||`B${index}`:'').filter(Boolean);
-  if (notReady) return <ServiceUnavailablePanel status={notReady} onRetry={async () => {
+  if (notReady) return <Panel plugin="ROMDeck" place="retro"><ServiceUnavailablePanel status={notReady} onRetry={async () => {
     await rpc.retryService().catch(() => undefined); setHealthTry(value => value + 1);
-  }}/>;
+  }}/></Panel>;
   // Console design pass (9 December 2026): the panel title already says « ROMDeck »; its only section has no title of its own.
-  return <div className="romdeck-qam"><style>{QAM_FOCUS_CSS}</style><PanelSection>
+  return <Panel plugin="ROMDeck" place="retro"><div className="romdeck-qam"><PanelSection>
     {launchNotice&&!overlay?.active&&<>
       <PanelSectionRow><div className="romdeck-launch-notice" role="status" style={{padding:10}}>
         <b>{launchNotice.title?t('Dernier lancement de {title}',{ title: launchNotice.title }):t('Dernier lancement')}</b><br/>
@@ -270,7 +270,7 @@ function Content() {
         {health ? t((health.database.games ?? health.database.roms) > 1 ? '{n} jeux dans la bibliothèque' : '{n} jeu dans la bibliothèque', { n: health.database.games ?? health.database.roms }) + (health.database.missing ? ' · ' + t(health.database.missing > 1 ? '{n} fichiers absents' : '{n} fichier absent', { n: health.database.missing }) : '') : tx(error) || t('Chargement…')}
       </div>
     </PanelSectionRow>
-  </PanelSection></div>;
+  </PanelSection></div></Panel>;
 }
 
 /** Steam artwork of every ROMDeck shortcut, settled in the background after the plugin loads (see artworkCatchUp.ts). */

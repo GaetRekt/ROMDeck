@@ -24,7 +24,7 @@ import { useHomeFacets, useOpenOnChosenConsole } from './facetEffects'; import {
 import { language as uiLanguage, observeBackendText, refreshLanguage, t, tn, tx } from './i18n';
 import { errorText, jobDetailLabel, jobErrorSummary, jobIndeterminate, jobKindLabel, jobStatusLine, relativeAge } from './jobLabels';
 
-import styles from './styles.css';
+import { PageStyle, usePageLook } from './look'; import { NavWords } from './navWords';
 import { useCardReveal } from './cardReveal'; import { useLaunchErrorInView, useScanCompletionReload } from './pageEffects';
 import { filterSystems, SystemView } from './systemFilter';
 import { FocusTitle, PagingBar, useLibraryCount } from './pagingParts'; import { HomeSuggestions } from './homeSuggestions';
@@ -1129,9 +1129,9 @@ export function RomdeckPage() {
     focusFirstAvailable(['romdeck-platform-current','romdeck-platform-all']);
   };
 
-  const storeEmpty=storeEmptyState({configured:!!config?.catalog_url,loading:catalogLoading,failed:storePageFailed});
-  return <div className="romdeck-root" ref={rootRef}>
-    <style>{styles}</style>
+  const pageLook=usePageLook(),storeEmpty=storeEmptyState({configured:!!config?.catalog_url,loading:catalogLoading,failed:storePageFailed});
+  return <div className="romdeck-root" ref={rootRef} {...pageLook}>
+    <PageStyle/>
     {/* 12/12/2026: no logo, surtitle nor back button. Charter 3.5 § 9 (20/12): the place only, never the product; « Consoles » since PS4/PS5/Switch games live here too. */}
     <div className="romdeck-top"><div className="romdeck-place"><h1 className="romdeck-place-title">{t('Consoles')}</h1>
         <div className="romdeck-motif" aria-hidden="true"/>
@@ -1141,7 +1141,7 @@ export function RomdeckPage() {
     <Focusable ref={layoutRef} className="romdeck-layout" flow-children="row" actionDescriptionMap={romdeckLegend({probing:controllerProbePlayer!==null,detail:!!(selectedRom||selectedCatalog),resetFilters:tab==='Découvrir'&&!selectedCatalog&&resettableStoreFilterCount>0})} onButtonDown={()=>undefined}>
       <Focusable className="romdeck-nav" flow-children="column" aria-label={t('Navigation ROMDeck')}>
         {visibleTabs.map((item)=><Action key={item} okLabel={t('Ouvrir')} className={tab===item?'romdeck-active':''}
-          onClick={()=>{switchTab(item);if(item==='Bibliothèque')focusAfterLoad(['romdeck-card-action']);}}>{t(item)}</Action>)}
+          onClick={()=>{switchTab(item);if(item==='Bibliothèque')focusAfterLoad(['romdeck-card-action']);}}><NavWords tab={item}/></Action>)}
       </Focusable>
       <Focusable className="romdeck-main" flow-children="column">
         {error && <div className="romdeck-error">{jobErrorSummary(error.replace(/^Error: /,''))?<>{jobErrorSummary(error.replace(/^Error: /,''))}<small className="romdeck-error-tech">{t('Détail technique')} · {error}</small></>:tx(error)} <Action onClick={closeError}>{t('Fermer')}</Action></div>}<SetupPrompt openSystem={openSystemConfiguration}/>

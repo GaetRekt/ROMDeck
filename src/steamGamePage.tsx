@@ -1,5 +1,7 @@
 import { routerHook } from '@decky/api';
 import { afterPatch, appDetailsClasses, basicAppDetailsSectionStylerClasses, createReactTreePatcher, DialogButton, findInReactTree, Focusable, playSectionClasses } from '@decky/ui';
+import { useConsoleTheme } from './surface/index';
+import { cx } from './ui/console';
 import { callNavigation, classSelector, deckyClass, reactPatchAvailable } from './deckyExports';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -68,6 +70,7 @@ export function SteamPagePanel({ appId }: { appId: number }) {
     void rpc.steamPageInfo(appId).then(value => { cache.set(appId, { at: Date.now(), value }); if (live) setInfo(value); }).catch(() => undefined);
     return () => { live = false; };
   }, [appId]);
+  const theme = useConsoleTheme();
   // Play ↓ this block ↓ Steam's tabs, and back up (test machine, 27/11/2026: Down from Play went past it to « Activity »).
   useSteamPageNav(panelRef, !!info?.romdeck);
   if (!info?.romdeck) return null;
@@ -86,8 +89,9 @@ export function SteamPagePanel({ appId }: { appId: number }) {
       setNetMessage(launched.ok ? t('Partie en réseau ouverte : vos amis la rejoignent depuis DeckLink') : (launched.error || t('Lancement refusé')));
     } catch (error) { setNetMessage(tx(String((error as any)?.message || error))); }
   };
-  return <Focusable ref={panelRef as any} className="romdeck-steam-page" style={{ margin: '6px 2.8vw 12px', padding: '14px 18px', borderRadius: 6,
-    background: 'rgba(13, 18, 24, 0.72)', color: '#e6eef4', display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box',
+  return <Focusable ref={panelRef as any} className="romdeck-steam-page" style={{ margin: '6px 2.8vw 12px', padding: '14px 18px',
+    // the console's surface with its theme; without it, the page's own ground and colours (30/12/2026)
+    ...(theme ? { borderRadius: cx.radius, background: cx.surface, color: cx.text } : {}), display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box',
     scrollMarginTop: 56, scrollMarginBottom: 56 }}>
     <Focusable className="romdeck-steam-page-actions" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }} flow-children="row">
       {!!info.network && info.present && !netOpen && <DialogButton onOKActionDescription={t('Ouvrir')} className="romdeck-steam-page-network" style={{ width: 'auto', minWidth: 220 }}
@@ -100,11 +104,11 @@ export function SteamPagePanel({ appId }: { appId: number }) {
         onClick={() => open(true)}>{t('Configurer les manettes')}</DialogButton>}
       <DialogButton onOKActionDescription={t('Ouvrir')} className="romdeck-steam-page-open" style={{ width: 'auto', minWidth: 220 }} onClick={() => open()}>
         {t('Gérer dans ROMDeck')}</DialogButton>
-      {!info.present && <span style={{ color: '#ffb4b4', fontSize: 16 }}>{t('Fichier du jeu absent')}</span>}
+      {!info.present && <span style={theme ? { color: cx.error, fontSize: 16 } : undefined}>{t('Fichier du jeu absent')}</span>}
     </Focusable>
-    {!!pads?.warning && <p className="romdeck-steam-page-controller-warning" style={{ margin: 0, fontSize: 16, color: '#ffd28a' }}>
+    {!!pads?.warning && <p className="romdeck-steam-page-controller-warning" style={{ margin: 0, ...(theme ? { fontSize: 16, color: cx.warn } : {}) }}>
       {tx(pads.warning)}{pads.configurable ? ' — ' + t('« Configurer les manettes » ci-dessus l’associe, puis « Jouer » suffit.') : ''}</p>}
-    {!!netMessage && <p className="romdeck-steam-page-net-message" style={{ margin: 0, fontSize: 16 }}>{netMessage}</p>}
+    {!!netMessage && <p className="romdeck-steam-page-net-message" style={{ margin: 0, ...(theme ? { fontSize: 16 } : {}) }}>{netMessage}</p>}
     {/* 28/11/2026: the facts and the description go in Steam's own tabs (Activité, Contenu perso, Communauté,
         Informations sur le jeu), as GameDeck does; only the actions stay next to Play. */}
     <NativeTabsContent info={info} gameKey={info.romId} words={{ t, tx, bytes, network: networkLabel, emulator: emulatorLabel,

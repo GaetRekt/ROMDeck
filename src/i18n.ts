@@ -32,6 +32,10 @@ export function language(): Language {
 export function setLanguage(value: Language | null) { forced = value; current = null; readAt = 0; }
 /** Read Steam's language again now: the page and the Quick Access panel call it when they open. */
 export function refreshLanguage(): Language { current = null; return language(); }
+/** What the console's shared files (src/ui, src/surface) read: the same language, their own two texts side by side. */
+export const french = steamLanguage() === 'fr';
+export const locale = french ? 'fr-FR' : 'en-US';
+export const tr = (fr: string, en: string): string => (language() === 'fr' ? fr : en);
 
 function fill(text: string, vars?: Record<string, unknown>): string {
   return vars ? text.replace(/\{(\w+)\}/g, (match, key) => key in vars ? String(vars[key] ?? '') : match) : text;
@@ -88,6 +92,9 @@ const translated = new WeakMap<Text, string>();
 const FRENCH_HINT = /[àâçéèêëîïôûùüœ’]|\b(le|la|les|des|du|une|aucun|aucune|pour|avec|sans|dans|est|non|fichier|jeu|jeux)\b/i;
 
 function translateNode(node: Text) {
+  // 30/12/2026: in English the page's own stylesheet was read as a message (its comments quote French words): « .a :is(.b) »
+  // lost its space, and every rule written that way stopped applying.
+  if (node.parentNode?.nodeName === 'STYLE') return;
   const value = node.nodeValue || '';
   // An exact dictionary entry is translated even without an accent or hint word
   // (« Profil de lancement » stayed French on the test machine, 16/11/2026).

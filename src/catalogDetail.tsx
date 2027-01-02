@@ -84,7 +84,7 @@ export function CatalogDetail({ ctx }: { ctx: CatalogDetailContext }) {
             <div className="romdeck-detail-toolbar"><span>{t('Fiche du catalogue')}</span></div>
             {/* GameSourceHub 0.1.358 (ROM-79): a wide image (IGDB screenshot) behind the hero. */}
             <div className={`romdeck-detail-hero${storeDetail?.card?.artwork?.hero?' romdeck-detail-hero-wide':''}`}
-              style={storeDetail?.card?.artwork?.hero?{backgroundImage:`linear-gradient(90deg,rgba(13,24,38,.96) 0%,rgba(13,24,38,.86) 45%,rgba(13,24,38,.55) 100%),url("${String(storeDetail.card.artwork.hero).replace(/["\\\n\r]/g,'')}")`}:undefined}>
+              style={storeDetail?.card?.artwork?.hero?{backgroundImage:`linear-gradient(90deg,color-mix(in srgb,var(--rd-surface-deep) 96%,transparent) 0%,color-mix(in srgb,var(--rd-surface-deep) 86%,transparent) 45%,color-mix(in srgb,var(--rd-surface-deep) 55%,transparent) 100%),url("${String(storeDetail.card.artwork.hero).replace(/["\\\n\r]/g,'')}")`}:undefined}>
               <div className="romdeck-detail-cover-frame" style={coverBackdrop(storeDetail?.card?.cover_url||selectedCatalog.cover_url)}>{(storeDetail?.card?.cover_url||selectedCatalog.cover_url)
                 ? <img loading="eager" decoding="async" className="romdeck-cover" src={storeDetail?.card?.cover_url||selectedCatalog.cover_url} alt={t('Jaquette de {title}',{ title: selectedCatalog.title })} />
                 : <CoverFallback game={selectedCatalog} detail/>}</div>

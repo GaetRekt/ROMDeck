@@ -2,6 +2,15 @@
 
 [Français](CHANGELOG.md) · **English**
 
+## 0.10.0-alpha.489 — the console interface (2 January 2027)
+
+- **New interface**: ROMDeck's page follows the console theme when it is installed (one column of sections, colours read from the theme) and falls back to Steam's components without it. A theme change is followed while the page is open.
+- **Settings**: one line per section instead of the grid of jump pills.
+- **Catalogue**: on a game's sheet only the main buttons are filled, and the focused button shows again. Small choices are no longer cut at the bottom.
+- **A game's Steam page**: ROMDeck's blocks follow the theme.
+- **PlayStation 5**: the console's technical lines are folded.
+- **English**: the page's stylesheet is no longer translated by mistake; “DeckLink” no longer leaves a “de” behind.
+
 ## 0.10.0-alpha.488 — arcade game titles (30 December 2026)
 
 - **Arcade games under their real name**: an arcade game kept under its set name ("supertnk.zip") is now called "Super Tank" in the library, the search and the Steam shortcut. This covers the Arcade, MAME, FinalBurn Neo (and EmuDeck's cps1/cps2/cps3/fba folders), Neo Geo, NAOMI, Atomiswave and Sega Model 2/3 folders. The table (about 20,000 sets, parents and clones) comes from the listings published by MAME 0.289 and FinalBurn Neo 1.0.0.03; an unknown set keeps its file name.

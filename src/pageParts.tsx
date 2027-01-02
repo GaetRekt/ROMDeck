@@ -75,9 +75,9 @@ export function FilterRow({label,className='',flow='row',children}:{label:string
 export function Toggle({ label, description, checked, disabled=false, onChange, className='' }: { label:string; description?:string; checked:boolean; disabled?:boolean; onChange:(value:boolean)=>void; className?:string }) {
   const state=checked?t('Activé'):t('Désactivé');
   return <div className="romdeck-toggle">
-    <Action className={`romdeck-toggle-action${checked?' romdeck-toggle-on':''} ${className}`.trim()} disabled={disabled}
+    <Action className={`romdeck-toggle-action${checked?' romdeck-toggle-on':''} ${className}`.trim()} disabled={disabled} okLabel={checked?t('Désactiver'):t('Activer')}
       ariaLabel={`${label} · ${state}`} onClick={()=>onChange(!checked)}>
-      <span className="romdeck-toggle-row"><span className="romdeck-toggle-label">{label}</span><span className="romdeck-toggle-state">{state}</span></span>
+      <span className="romdeck-toggle-row"><span className="romdeck-toggle-label">{label}</span><span className="romdeck-toggle-state">{state}</span><span className="romdeck-switch" data-on={checked} aria-hidden="true"/></span>
       {description&&<small className="romdeck-toggle-description">{description}</small>}
     </Action>
   </div>;
@@ -147,7 +147,7 @@ export function DetailGroup({ id, title, summary, open, onToggle, children }: { 
   return <section className={`romdeck-detail-group${open?' romdeck-detail-group-open':''}`}>
     {/* 21/11/2026 (test console): the focus read « Steam et DeckLinkpas de raccourci »; a hidden « · »
         separates the title from its state, and the spoken label carries both. */}
-    <Action className={`romdeck-detail-group-toggle romdeck-detail-group-${id}`} ariaLabel={(open?t('Replier {a}',{ a: title }):t('Déplier {a}',{ a: title }))+(summary?' · '+summary:'')} onClick={()=>onToggle(id)}>
+    <Action okLabel={open?t('Fermer'):t('Ouvrir')} className={`romdeck-detail-group-toggle romdeck-detail-group-${id}`} ariaLabel={(open?t('Replier {a}',{ a: title }):t('Déplier {a}',{ a: title }))+(summary?' · '+summary:'')} onClick={()=>onToggle(id)}>
       <span className="romdeck-detail-group-title">{open?'▾':'▸'} {title}</span>{summary&&<small><span className="romdeck-sep"> · </span>{summary}</small>}
     </Action>
     {open&&<div className="romdeck-detail-group-body">{children}</div>}

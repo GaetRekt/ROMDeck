@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { rpc, type KytyStatus } from './rpc';
 import { language, t, tn, tx } from './i18n';
 import { Action } from './uiControls';
+import { DetailGroup } from './pageParts';
 import { kytyNextStep, kytyNotes, kytyPreviewLines } from './kytyText';
 import { firstFocusTarget, focusControllerElement, focusTimeout } from './controllerNavigation';
 
@@ -15,6 +16,7 @@ export function KytyBlock({ busy }: { busy: boolean }) {
   const [preview, setPreview] = useState(false);
   const [message, setMessage] = useState('');
   const [working, setWorking] = useState(false);
+  const [technical, setTechnical] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   // test console 29/11 (alpha.414): a failed read hid the whole card, and a refresh that changed nothing looked inert.
   const load = (announce = false) => rpc.kytyStatus().then((next) => {
@@ -49,11 +51,7 @@ export function KytyBlock({ busy }: { busy: boolean }) {
   return <div ref={box} className="romdeck-controller romdeck-kyty">
     <h4>{t('PlayStation 5')}</h4>{/* the emulator's name leaves the section title; it stays below, where it is chosen */}
     <small className="romdeck-muted">{t('Émulateur tiers, à installer seulement si vous le choisissez. ROMDeck ne fournit aucun jeu ni fichier PS5.')}</small>
-    <small>{state(status.ps5_apu, t('Puce PS5 détectée (carte BC-250) : mode natif'), t('Pas de puce PS5 : Kyty utilisera son mode Vulkan, sans réglage du noyau'))}</small>
-    <small>{state(status.plugin_installed, t('Plugin Kyty installé ({a})', { a: status.plugin_release || '?' }), t('Plugin Kyty absent'))}</small>
-    {status.plugin_installed && <small>{state(status.emulator_installed, t('Émulateur installé ({a})', { a: status.emulator_version || '?' }), t('Émulateur pas encore installé'))}</small>}
-    {status.kernel.map((row) => <small key={row.key}>{state(row.ok, t('{a} : appliqué', { a: tx(row.label) }), t('{a} : actuellement {b}', { a: tx(row.label), b: row.active || '?' }))}</small>)}
-    {status.plugin_installed && <small>{t('Dossier des jeux : {a}', { a: status.games_dir }) + ' · ' + tn(status.games, '{n} jeu', '{n} jeux', { n: status.games })}</small>}
+    <small className="romdeck-kyty-state">{status.plugin_installed && status.emulator_installed ? t('Émulateur installé ({a})', { a: status.emulator_version || '?' }) : t('Émulateur pas encore installé')}</small>
     {kytyNotes(status).map(([key, values]) => <small key={key} className="romdeck-kyty-note">{'⚠ ' + t(key, values)}</small>)}
     {!!kytyNextStep(status) && <small className="romdeck-muted">{t(kytyNextStep(status))}</small>}
     {!status.plugin_installed && !preview && <Action okLabel={t('Installer')} className="romdeck-kyty-preview" disabled={busy || working} onClick={() => { setPreview(true); focusOn(['romdeck-kyty-install', 'romdeck-kyty-cancel']); }}>{t('Installer Kyty PS5…')}</Action>}
@@ -64,6 +62,13 @@ export function KytyBlock({ busy }: { busy: boolean }) {
     </div>}
     {status.plugin_installed && <Action className="romdeck-kyty-open" disabled={busy} onClick={open}>{t('Ouvrir Kyty PS5')}</Action>}
     <Action className="romdeck-kyty-refresh" disabled={busy || working} onClick={() => { setMessage(t('Lecture de l’état de Kyty…')); void load(true); }}>{t('Actualiser l’état de Kyty')}</Action>
+    <DetailGroup id="kyty" title={t('Détails techniques')} open={technical} onToggle={() => setTechnical(!technical)}>
+      <small>{state(status.ps5_apu, t('Puce PS5 détectée (carte BC-250) : mode natif'), t('Pas de puce PS5 : Kyty utilisera son mode Vulkan, sans réglage du noyau'))}</small>
+      <small>{state(status.plugin_installed, t('Plugin Kyty installé ({a})', { a: status.plugin_release || '?' }), t('Plugin Kyty absent'))}</small>
+      {status.plugin_installed && <small>{state(status.emulator_installed, t('Émulateur installé ({a})', { a: status.emulator_version || '?' }), t('Émulateur pas encore installé'))}</small>}
+      {status.kernel.map((row) => <small key={row.key}>{state(row.ok, t('{a} : appliqué', { a: tx(row.label) }), t('{a} : actuellement {b}', { a: tx(row.label), b: row.active || '?' }))}</small>)}
+      {status.plugin_installed && <small>{t('Dossier des jeux : {a}', { a: status.games_dir }) + ' · ' + tn(status.games, '{n} jeu', '{n} jeux', { n: status.games })}</small>}
+    </DetailGroup>
     {!!message && <small className="romdeck-kyty-message">{message}</small>}
   </div>;
 }

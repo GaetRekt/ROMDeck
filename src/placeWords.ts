@@ -39,6 +39,9 @@ const FR: Rule[] = [
   [/\bSteam et DeckLink\b/g, 'Steam et les parties entre amis'],
   [/\bPréparation DeckLink\b/g, 'Préparation réseau'],
   [/\bpour DeckLink\b/g, 'pour jouer entre amis'],
+  // 30/12/2026: « la connexion directe chiffrée de : aucune adresse… », the name gone and its preposition left alone
+  [/\bconnexion directe chiffrée de DeckLink\b/g, 'connexion directe chiffrée entre amis'],
+  [/\bde DeckLink\b/g, 'de la page Amis'],
   [/\b(depuis|dans) DeckLink\b/g, '$1 la page Amis'],
   // the catalogue service
   [/\b([Cc])atalogue (système actuel )?(?:de )?GameSourceHub\b/g, '$1atalogue $2'],
@@ -96,6 +99,7 @@ const EN: Rule[] = [
   [/\bfrom before ROMDeck\b/g, 'from before'],
   [/\boutside ROMDeck\b/g, 'elsewhere'],
   [/\bwith ROMDeck\b/g, 'here'],
+  [/\bROMDeck can install it\b/g, 'it can be installed here'],
   [/\bROMDeck can install\b/g, 'installable here'],
   [/\bROMDeck['’]s\b/g, 'its'],
   [/\bwhere GameDeck puts PC games\b/g, 'used for PC games'],
@@ -108,6 +112,8 @@ const EN: Rule[] = [
   [/\bDeckLink friends\b/g, 'friends'],
   [/\bSteam and DeckLink\b/g, 'Steam and games with friends'],
   [/\bready for DeckLink\b/g, 'ready to play with friends'],
+  [/\bDeckLink['’]s encrypted direct connection\b/g, 'the encrypted direct connection between friends'],
+  [/\bDeckLink['’]s\b/g, 'the Friends page’s'],
   [/\b(from|in) DeckLink\b/g, '$1 the Friends page'],
   [/\bcompatible GameSourceHub ROM Store\b/g, 'compatible ROM catalogue'],
   [/^GameSourceHub catalogue\b/g, 'Catalogue'],

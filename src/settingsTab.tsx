@@ -6,6 +6,7 @@ import { RommSettings } from './romm';
 import { DebridSettings } from './debrid';
 import { rpc, DiscSet, SystemAssetType, MissingRomSearch, DecklinkInviteReadiness, CatalogEntry, Config, ControllerPlan, CoreComponent, CoreComponentPreview, EmulatorInstallPreview, EmulatorUpdatePreview, GameEmulatorOptions, GameSaves, GameVersionCompatibility, Job, Overview, PluginUpdateStatus, Readiness, Rom, Release, SaveRestorePreview, SteamPreview, StoreAcquisitionPreview, StoreDetail, StoreFacet, StoreInstallPreview, StoreStatus, StoreSupplementPage, StoreSupplementPreview, SystemAsset, SystemAssetImportPreview, SystemAssetInstallPreview, SystemInfo, SystemRetroarchOptions, UninstallPreview, DownloadCleanupPreview, BackupCleanupPreview, DefaultLocations, SaveLocations, SettingsImportPreview, GamelistImportPreview } from './rpc';
 import { Action } from './uiControls';
+import { SettingsSections } from './settingsSections';
 import { EmulatorUpdatesPanel } from './emulatorUpdatesPanel';
 import { NetworkName, NintendoButtons } from './networkName';
 import { DuplicateCopies } from './duplicates';
@@ -94,14 +95,10 @@ export function SettingsTab({ ctx }: { ctx: SettingsContext }) {
     return false;
   };
   useEffect(()=>()=>{settingsBackRef.current=null;},[settingsBackRef]);
-  return <><h2>{t('Configuration')}</h2>
-          <div className="romdeck-settings"><div className="romdeck-actions"><Action className="romdeck-emudeck-refresh" disabled={busy} onClick={refreshEmuDeck}>{t('Actualiser la détection EmuDeck')}</Action>
-            <Action onClick={()=>perform(()=>rpc.diagnose(), t('Archive de diagnostic créée dans le répertoire runtime ROMDeck'))}>{t('Générer un diagnostic')}</Action></div>
-            <Focusable className="romdeck-system-filter romdeck-settings-jumps" flow-children="row" aria-label={t('Aller à une section des paramètres')}>
-              {([['EmuDeck','EmuDeck'],['Stockages',t('Stockages')],['Dossiers',t('Dossiers')],['Saves',t('Sauvegardes')],['Analyse',t('Analyse')],['Store','Store'],['Steam','Steam'],['Avancé',t('Avancé')],['Espace',t('Espace disque')],['Mises à jour',t('Mises à jour')]] as const).map(([section,label])=><Action key={section} onClick={()=>{const heading=layoutRef.current?.ownerDocument.getElementById(`romdeck-settings-${section}`);heading?.scrollIntoView({block:'start'});const control=firstSectionControl(heading);if(control)focusControllerElement(control)}}>{label}</Action>)}
-            </Focusable>
-            <div className="romdeck-notice">{t('Tous les parcours standards sont utilisables à la manette. A ouvre les sélecteurs Decky ou le clavier virtuel Steam ; B revient à l’écran précédent sans enregistrer.')}</div>
+  return <><h2>{t('Paramètres')}</h2>
+          <div className="romdeck-settings"><SettingsSections>
             <h3 id="romdeck-settings-EmuDeck">{t('Installations EmuDeck détectées')}</h3>
+            <Action className="romdeck-emudeck-refresh" disabled={busy} onClick={refreshEmuDeck}>{t('Actualiser la détection EmuDeck')}</Action>
             {overview?.emudeck.filter(item=>item.exists||item.bios_exists||item.tools_exists).map((item,index)=><div className="romdeck-job" key={`${item.source||'fallback'}:${item.base}`}>
               <strong>{item.source==='settings'?t('Configuration officielle EmuDeck'):t('Emplacement standard détecté')}</strong>
               <small>{item.base}</small>
@@ -337,7 +334,8 @@ export function SettingsTab({ ctx }: { ctx: SettingsContext }) {
               <small>{t('Archive officielle :')} {pluginUpdate.asset_name||t('Decky ZIP')} · {prettyBytes(pluginUpdate.asset_size)} {t('· SHA-256 obligatoire avant permutation')}</small>
               {pluginUpdate.release_summary&&<small>{pluginUpdate.release_summary}</small>}
             </div>}
+            <Action onClick={()=>perform(()=>rpc.diagnose(), t('Archive de diagnostic créée dans le répertoire runtime ROMDeck'))}>{t('Générer un diagnostic')}</Action>
             <p className="romdeck-muted">{t('Aucune suppression automatique ; aucune mise à jour provenant d\'une autre source n\'est appliquée silencieusement.')}</p>
-          </div>
+          </SettingsSections></div>
         </>;
 }

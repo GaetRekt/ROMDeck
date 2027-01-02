@@ -1,5 +1,6 @@
 import { ButtonItem } from '@decky/ui';
 import { RefObject, useEffect } from 'react';
+import { FaCheckCircle } from 'react-icons/fa';
 import { t } from './i18n';
 
 /** Decky button used by every ROMDeck screen (moved out of page.tsx, audit R-17). */
@@ -10,9 +11,11 @@ import { t } from './i18n';
  *  Steam's legend reads the description from the focused element up through its parents, so it is set on the field. */
 export function Action({ children, onClick, disabled=false, className='', id, ariaLabel, selected=false, okLabel }: { children: React.ReactNode; onClick:()=>void; disabled?:boolean; className?:string; id?:string; ariaLabel?:string; selected?:boolean; okLabel?:string }) {
   const DeckyButton=ButtonItem as any;
+  // Without the console's theme nothing of ours colours the choice in use: a check says it (30/12/2026; plainCss.ts shows it).
+  const check=(selected||/\bromdeck-(?:active|mode-selected|controller-type-selected)\b/.test(className));
   const classes=`romdeck-action ${disabled?'romdeck-action-disabled ':''}${className}${selected&&!/\bromdeck-active\b/.test(className)?' romdeck-active':''}`;
   return <DeckyButton id={id} className={classes.trim()} layout="below" onOKActionDescription={okDescription(disabled,okLabel)}
-    onClick={disabled?undefined:onClick} aria-label={ariaLabel} aria-disabled={disabled?'true':undefined} aria-pressed={selected?'true':undefined}>{children}</DeckyButton>;
+    onClick={disabled?undefined:onClick} aria-label={ariaLabel} aria-disabled={disabled?'true':undefined} aria-pressed={selected?'true':undefined}>{check?<><FaCheckCircle className="romdeck-check" aria-hidden="true"/> {children}</>:children}</DeckyButton>;
 }
 
 /** What A says on a button: nothing when it does nothing, its own words, else « Valider ». */
@@ -42,8 +45,3 @@ export function useErrorBannerDismiss(error:string,setError:(value:string)=>void
     return ()=>{doc.removeEventListener('focusin',onFocus);window.clearTimeout(timer);};
   },[error]);
 }
-
-/** Design review (20/12/2026): in this panel too the focused line is a mint fill with ink text, in normal case, with an
- *  inner ring (a theme that clips the field cannot cut it); never Steam's white. Scoped to this panel. */
-export const QAM_FOCUS_CSS = `.romdeck-qam .gpfocus,.romdeck-qam button:focus-visible{background:var(--cx-accent,#74efd1)!important;color:var(--cx-on-accent,#032019)!important;box-shadow:inset 0 0 0 2px var(--cx-on-accent,#032019)!important;text-transform:none!important;outline:none!important}
-.romdeck-qam .gpfocus *{color:var(--cx-on-accent,#032019)!important}`;

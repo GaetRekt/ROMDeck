@@ -1,4 +1,6 @@
 import { Focusable } from '@decky/ui';
+import { useConsoleTheme } from './surface/index';
+import { cx } from './ui/console';
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { takeNavFocus } from './controllerNavigation';
@@ -167,21 +169,22 @@ export function NativeTabsContent({ info, words, gameKey }: { info: TabInfo; wor
   const root = useRef<HTMLDivElement>(null);
   const { tab, host, activeTab } = useNativeTabs(bridge, gameKey);
   useNativeTabsNavigation(root, activeTab);
-  const friends = useDeckLinkFriends(info);
+  const friends = useDeckLinkFriends(info), theme = useConsoleTheme();
   const sections = tabSections(tab, friends.length ? { ...info, friends } : info, words);
+  const size = theme ? { fontSize: 16 } : {};
   const content = <Focusable ref={root as any} flow-children="column" className="romdeck-native-tabs" data-romdeck-native-tab={tab}
-    style={{ margin: '14px 2.8vw 18px', display: 'flex', flexDirection: 'column', gap: 12, color: '#e6eef4' }}>
+    style={{ margin: '14px 2.8vw 18px', display: 'flex', flexDirection: 'column', gap: 12, ...(theme ? { color: cx.text } : {}) }}>
     {sections.map((section) => <Focusable key={section.id} data-romdeck-native-stop={section.id} tabIndex={0} role="group" aria-label={section.title}
-      onActivate={() => {}} className="romdeck-native-block" style={{ padding: '14px 18px', borderRadius: 6, background: 'rgba(13, 18, 24, 0.72)' }}>
-      <div style={{ fontSize: 16, fontWeight: 700, opacity: 0.8, marginBottom: 8 }}>{section.title}</div>
+      onActivate={() => {}} className="romdeck-native-block" style={{ padding: '14px 18px', ...(theme ? { borderRadius: cx.radius, background: cx.surface } : {}) }}>
+      <div style={{ ...size, fontWeight: 700, opacity: 0.8, marginBottom: 8 }}>{section.title}</div>
       {!!section.rows.length && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '10px 22px' }}>
         {section.rows.map(([label, value]) => <div key={label} style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 16, opacity: 0.75 }}>{label}</div>
-          <div style={{ fontSize: 16, lineHeight: 1.3, overflowWrap: 'anywhere' }}>{value}</div></div>)}
+          <div style={{ ...size, opacity: 0.75 }}>{label}</div>
+          <div style={{ ...size, lineHeight: 1.3, overflowWrap: 'anywhere' }}>{value}</div></div>)}
       </div>}
-      {!!section.text && <p style={{ margin: section.rows.length ? '10px 0 0' : 0, fontSize: 16, lineHeight: 1.5, opacity: 0.9 }}>{section.text}</p>}
+      {!!section.text && <p style={{ margin: section.rows.length ? '10px 0 0' : 0, ...size, lineHeight: 1.5, opacity: 0.9 }}>{section.text}</p>}
     </Focusable>)}
-    <small style={{ fontSize: 16, opacity: 0.5 }}>{info.title}</small>
+    <small style={{ ...size, opacity: 0.5 }}>{info.title}</small>
   </Focusable>;
   return <><span ref={bridge} aria-hidden="true" style={{ display: 'none' }}/>{host && host.isConnected ? createPortal(content, host) : null}</>;
 }
